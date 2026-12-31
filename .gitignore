@@ -4,3 +4,7 @@ __pycache__/
 *_env
 results/
 *.log
+
+data/dubias/*.json
+data/dubias/*.jsonl
+data/dubias/*.bin
