@@ -649,6 +649,50 @@ def cmd_dubias(a):
               f"({prob:.1%}) top: " + ", ".join(
               f"{x['model']} {(x['probability'] or 0):.1%}" for x in top))
 
+
+def cmd_dubias_update(a):
+    """Auto-update the Dubias bank from Ikaleio/dubias (MIT), hash-checked."""
+    import subprocess
+    bank = a.bank or os.path.join(HERE, "dubias")
+    script = os.path.join(HERE, "fetch_dubias.py")
+    if not os.path.exists(script):
+        script = os.path.join(HERE, "..", "tools", "fetch_dubias.py")
+    subprocess.run([sys.executable, script, bank], check=True)
+
+
+def cmd_tokenizer(a):
+    """Tokenizer probe vs Dubias tokenizer_bank: 62 classes, 72 probe texts."""
+    cfg = provider_cfg(a.provider)
+    if not cfg or not cfg["key_present"]:
+        sys.exit(f"unknown provider or no key: {a.provider}")
+    model = a.model or cfg["model"]
+    bank_path = next((os.path.join(d, "tokenizer_bank.json") for d in
+        (os.path.join(HERE, "dubias"), os.path.join(HERE, "..", "data", "dubias"))
+        if os.path.exists(os.path.join(d, "tokenizer_bank.json"))), None)
+    if not bank_path:
+        sys.exit("no tokenizer_bank.json: run dubias-update first")
+    bank = json.load(open(bank_path))
+    probes = bank["probes"][:a.probes]
+    wrap = bank["wrapper"]
+    c = Client(cfg, model, a.budget, a.pace)
+    observed = []
+    for pr in probes:
+        r = c.chat(wrap["prefix"] + pr["text"] + wrap["suffix"],
+                   max_tok=16, est_prompt=80, text_cap=200)
+        observed.append(r["prompt_tokens"])
+        print(pr["id"], "ptok", r["prompt_tokens"], "status", r["status"])
+    scored = []
+    for cls in bank["classes"]:
+        counts = cls["counts"][:len(probes)]
+        diffs = [o - n for o, n in zip(observed, counts) if o]
+        if len(diffs) < 6:
+            continue
+        intercept = sorted(diffs)[len(diffs) // 2]
+        resid = sum(abs(d - intercept) for d in diffs) / len(diffs)
+        scored.append((resid, cls["id"], intercept))
+    for resid, cid, intercept in sorted(scored)[:5]:
+        print(f"class {cid} mean|resid| {resid:.2f} intercept {intercept}")
+
 def cmd_numprint_analyze(a):
     files = a.files or sorted(glob.glob(os.path.join(HERE, "results", "numprint-*.json")))
     if not files:
@@ -1245,6 +1289,13 @@ def main():
     q.set_defaults(fn=cmd_numprint_analyze)
     p = sub.add_parser("dubias"); p.add_argument("files", nargs="+")
     p.add_argument("--bank"); p.set_defaults(fn=cmd_dubias)
+    p = sub.add_parser("dubias-update"); p.add_argument("--bank")
+    p.set_defaults(fn=cmd_dubias_update)
+    p = sub.add_parser("tokenizer"); p.add_argument("provider")
+    p.add_argument("--model"); p.add_argument("--probes", type=int, default=12)
+    p.add_argument("--budget", type=int, default=20000)
+    p.add_argument("--pace", type=float, default=1.0)
+    p.set_defaults(fn=cmd_tokenizer)
     p = sub.add_parser("cluster-slope")
     p.add_argument("--json", action="store_true")
     p.add_argument("--update-db", action="store_true")
