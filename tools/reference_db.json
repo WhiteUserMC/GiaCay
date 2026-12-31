@@ -1,0 +1,7262 @@
+{
+ "families": {
+  "deepseek": {
+   "slope": [
+    1,
+    5,
+    5,
+    4,
+    9
+   ],
+   "source": "YuianAI exact, AgentRouter 4/4 do duoc (viet bi chan)"
+  },
+  "gpt_o200k": {
+   "slope": [
+    1,
+    4,
+    4,
+    4,
+    9
+   ],
+   "source": "tiktoken o200k_base + TurboRouter gpt-6-luna exact 2 seed, AnyModel Astra exact"
+  },
+  "nemotron": {
+   "slope": [
+    2,
+    5,
+    7,
+    11,
+    8
+   ],
+   "source": "BluesMinds nemotron-3.5-lightning 2-point 29/12"
+  },
+  "qwen": {
+   "slope": [
+    1,
+    2,
+    6,
+    11,
+    8
+   ],
+   "source": "Adaption qwen3.5-397b (offset 0.025) xac nhan xKiro qwen3.8-omni-flash:free. Luu y Sybil Qwen3-8B viet=5 lech, ho Qwen cu co the khac"
+  },
+  "unknown_frontier_omni_swift": {
+   "slope": [
+    2.625,
+    3.9,
+    2.225,
+    2.375,
+    5.0
+   ],
+   "source": "OmniAI=SwiftRelay cung backend, khong khop ho nao da do"
+  },
+  "word_count_wrapper": {
+   "slope": [
+    1,
+    1,
+    1,
+    1,
+    3
+   ],
+   "source": "c2a Claude pool, usage dem tu"
+  },
+  "glm": {
+   "slope": [
+    1,
+    5,
+    4,
+    7,
+    8
+   ],
+   "source": "Sybil zai-org/GLM-5.3-Flash + Adaption glm-5.3-flash khop tuyet doi 29/12"
+  },
+  "gemini_gemma": {
+   "slope": [
+    1,
+    4,
+    3,
+    11,
+    9
+   ],
+   "source": "Gemini official gemini-flash-latest countTokens qua Tailscale proxy + Adaption gemma-4-26b (offset 0.025). Gemma/Gemini chung tokenizer, slope khong tach duoc"
+  }
+ },
+ "not_probed_envs": [
+  "gemini (chan vung IP datacenter)",
+  "cf Cloudflare Workers AI",
+  "dl.new (chua key)",
+  "orca (balance 0)",
+  "apinex (bat nap)",
+  "aero/flux (chet)"
+ ],
+ "note": "Slope = prompt_tokens added per unit repeat. Tier A = uy tin lam moc ho tokenizer. Tier B = tham khao/bao, khong lam moc. Tier C = chua uy tin/chet, lay data sau.",
+ "providers": [
+  {
+   "catalog_count": 49,
+   "hidden_tokens": 7,
+   "name": "turborouter",
+   "score": "14/14 seed42",
+   "slope": [
+    1,
+    4,
+    4,
+    4,
+    9
+   ],
+   "team_model": "gpt-6-luna",
+   "tier": "A",
+   "verdict": "GPT that nhat da test, moc ho GPT-6. Astra 6.3 co trong catalog, het daily free budget 29/12, cho reset"
+  },
+  {
+   "catalog_count": 6,
+   "composite": 97,
+   "hidden_tokens": 26,
+   "name": "yuian",
+   "score": "15/15",
+   "slope": [
+    1,
+    5,
+    5,
+    4,
+    9
+   ],
+   "team_model": "deepseek/deepseek-v4.1-flash-1214",
+   "tier": "A",
+   "verdict": "GENUINE-CANDIDATE DeepSeek so 1"
+  },
+  {
+   "composite": 85,
+   "hidden_tokens": 26,
+   "in_team": false,
+   "name": "agentrouter",
+   "score": "14/14",
+   "slope_partial": {
+    "code": 9,
+    "digits": 4,
+    "emoji": 5,
+    "strawberry": 1
+   },
+   "team_model": "deepseek-v4.1-flash",
+   "tier": "A",
+   "verdict": "DeepSeek that wrapper nhe, chan prompt tieng Viet, gate UA whitelist"
+  },
+  {
+   "base_ptok": 73,
+   "catalog": [
+    "qwen-3.8-27b",
+    "inkling-2-small",
+    "gpt-oss-120b"
+   ],
+   "catalog_count": 3,
+   "name": "cerebras",
+   "slope_partial": {
+    "emoji": 4,
+    "strawberry": 1,
+    "viet": 4
+   },
+   "team_model": "gpt-oss-120b",
+   "tier": "A",
+   "verdict": "Official inference, gpt-oss o200k_harmony khop 3/3 unit do duoc, digits/code chua do (call loi), identity tu nhan GPT-4o"
+  },
+  {
+   "base_ptok": 77,
+   "catalog_count": 11,
+   "name": "groq",
+   "team_model": "openai/gpt-oss-120b",
+   "tier": "A-lay-sau",
+   "verdict": "Official, catalog gpt-oss-120b/20b + qwen3.8-27b + llama. 29/12 het RPD 100/100 nen slope chua do, cho reset lay data moc gpt-oss/qwen"
+  },
+  {
+   "catalog_count": 74,
+   "composite": 88,
+   "name": "sybil",
+   "score": "10/15",
+   "slope": [
+    1,
+    5,
+    5,
+    4,
+    9
+   ],
+   "team_model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+   "tier": "A-open",
+   "verdict": "Catalog open-weights that (Qwen/GLM/Nemotron/gpt-oss/Gemma), DeepSeek tokenizer sach, reasoning nghi bi tat. Free toi 01/01/2027 09:00 Pacific, tranh thu lay data ho Qwen/GLM/Nemotron/gpt-oss truoc han"
+  },
+  {
+   "catalog": [
+    "gemma-4-26b-a4b-it",
+    "gemma-4-31b-it",
+    "glm-5.3-flash",
+    "glm-5.2",
+    "qwen3.5-397b",
+    "qwen4-35b-a3b",
+    "nemotron-SEA-LION-v4.8-120b-a12b",
+    "qwen-SEA-LION-v5-397b-a17b-plus",
+    "deepseek-v4.1-flash-1017"
+   ],
+   "catalog_count": 9,
+   "composite": 89,
+   "name": "adaption",
+   "score": "11/15 ban 1017",
+   "slope": [
+    1,
+    5,
+    5,
+    4,
+    9
+   ],
+   "tier": "A-open",
+   "verdict": "Open catalog sach, 1250 credits khong het han, lay data GLM/Qwen/Gemma duoc",
+   "team_model": "deepseek-v4.1-flash-1017"
+  },
+  {
+   "base_ptok": 22,
+   "catalog_count": 28,
+   "identity": "Nemotron NVIDIA dung nhan",
+   "name": "bluesminds",
+   "slope": [
+    2,
+    5,
+    7,
+    11,
+    8
+   ],
+   "team_model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+   "tier": "B+",
+   "verdict": "Moc ho Nemotron tam duoc, frontier/DeepSeek/GLM trong catalog upstream 410/429"
+  },
+  {
+   "base_ptok": 171,
+   "catalog_count": 148,
+   "identity": "Qwen dung nhan",
+   "name": "xkiro",
+   "slope_approx": [
+    1,
+    2,
+    6,
+    11,
+    8
+   ],
+   "team_model": "qwen/qwen3.8-omni-flash:free",
+   "tier": "B+",
+   "verdict": "Moc ho Qwen tam, hidden ~165. Co openai/gpt-6-luna:free + gpt-6.1-terra:free trong catalog, dang test so Turbo Luna. Astra khoa paid"
+  },
+  {
+   "base_ptok": 141,
+   "catalog_count": 124,
+   "name": "anymodel",
+   "slope_2pt": [
+    1,
+    4,
+    4,
+    5,
+    8
+   ],
+   "team_model": "gpt-6.2-sol (alias, catalog la cx/gpt-6.2-sol)",
+   "tier": "B",
+   "verdict": "Wrapper hidden ~135. Astra truoc do slope o200k exact 1/4/4/4/9 score 13-14/15 sai anh. Ban 6.2-sol digits/code lech 1, can regression 4 diem phan biet"
+  },
+  {
+   "base_ptok": 10,
+   "catalog_count": 345,
+   "identity": "Claude 3.5 Sonnet (wrapper gan)",
+   "name": "vaaya",
+   "slope_2pt": [
+    1,
+    5,
+    5,
+    5,
+    8
+   ],
+   "team_model": "vaaya/free -> resp deepseek/deepseek-v4.1-flash:free",
+   "tier": "B",
+   "verdict": "Aggregator 345 model gom Astra/Opus/Gemini-4 (paid), free route DeepSeek gan dung ho, khong lam moc"
+  },
+  {
+   "catalog_count": 6,
+   "composite": 88,
+   "name": "zro",
+   "slope": [
+    1,
+    5,
+    5,
+    4,
+    9
+   ],
+   "team_model": "deepseek-v4.1-flash",
+   "tier": "B",
+   "verdict": "DeepSeek tokenizer sach, identity wrapper, sai toan kho"
+  },
+  {
+   "catalog_count": 1,
+   "composite": 74,
+   "name": "salgrouter",
+   "score": "15/15",
+   "team_model": "deepseek-4.1-flash-1214-uncensored",
+   "tier": "B",
+   "verdict": "Wrapper nang hidden ~1259 nhung manh, balance tra phi, khong lam moc"
+  },
+  {
+   "catalog_count": 1,
+   "composite": 66,
+   "name": "megaseek",
+   "score": "8/15",
+   "team_model": "deepseek-v4.1-flash",
+   "tier": "B",
+   "verdict": "Wrapper hidden ~502, quota 100M/ngay bao so luong"
+  },
+  {
+   "catalog_count": 34,
+   "in_team": false,
+   "name": "c2a-claude",
+   "score": "13/14",
+   "slope": [
+    1,
+    1,
+    1,
+    1,
+    3
+   ],
+   "team_model": "claude-sonnet-5-6-high",
+   "tier": "B",
+   "verdict": "Pool Claude web, usage dem tu, manh that, tool calling fail, khong moc tokenizer"
+  },
+  {
+   "catalog_count": 44,
+   "name": "outport",
+   "score": "11/15",
+   "team_model": "deepseek/deepseek-v4.1-flash-1214-free",
+   "tier": "C-route-switch",
+   "verdict": "Da backend nhay route, catalog free gom gpt-6.3-astra-free (chua verify), chi bao so luong"
+  },
+  {
+   "catalog": [
+    "auto",
+    "claude-opus-5-6",
+    "deepseek-v4.1-flash-1214",
+    "gpt-6-luna",
+    "gpt-6.3-astra",
+    "minimax-m3.1-flash"
+   ],
+   "catalog_count": 6,
+   "name": "swiftrelay",
+   "score": "15/15",
+   "slope": [
+    2.625,
+    3.9,
+    2.225,
+    2.375,
+    5.0
+   ],
+   "tier": "C-fake-label",
+   "verdict": "Cung backend Omni, tokenizer la, manh nhung khong phai Astra. Co gpt-6-luna trong catalog dang test slope so Turbo",
+   "team_model": "gpt-6.3-astra"
+  },
+  {
+   "catalog_count": 1,
+   "name": "omniai",
+   "score": "15/15",
+   "slope": [
+    2.625,
+    3.9,
+    2.225,
+    2.375,
+    5.0
+   ],
+   "team_model": "gpt-6.3-astra",
+   "tier": "C-fake-label",
+   "verdict": "FAKE/RELABEL tokenizer, dang 503, go khoi doi"
+  },
+  {
+   "catalog_count": 229,
+   "identity": "Gemini",
+   "name": "uno",
+   "resp_models": [
+    "gpt-6:free",
+    "k2-horizon:free"
+   ],
+   "slope_2pt_partial": {
+    "code": 5.75,
+    "strawberry": 9.8
+   },
+   "team_model": "free-auto",
+   "tier": "C-route-switch",
+   "verdict": "Free-auto nhay backend tung call, slope rac, khong uy tin lam moc, lay sau"
+  },
+  {
+   "catalog": [
+    "deepseek-v4.1-flash-free",
+    "jev-1.13-free"
+   ],
+   "catalog_count": 2,
+   "identity": "Claude Anthropic",
+   "name": "hms",
+   "tier": "C-chua-do-lai",
+   "verdict": "Slope call timeout 29/12, data cu xap xi lech, phai chay v2 regression moi phan"
+  },
+  {
+   "catalog": [
+    "tinfoil/gemma4-31b",
+    "mistral-small-2603",
+    "gpt-5.4-mini",
+    "tinfoil/gpt-oss-120b",
+    "claude-haiku-5-5",
+    "gpt-6-luna",
+    "gpt-6.1-sol",
+    "gpt-6.2-sol"
+   ],
+   "catalog_count": 8,
+   "name": "hollowapi",
+   "tier": "C-chua-uy-tin",
+   "verdict": "Dang treo/go khoi doi, kenh hang tung canh bao model fake/placeholder, Astra khong thuoc group key. Lay sau khi song on dinh"
+  },
+  {
+   "catalog": [
+    "glm-5.3-flash",
+    "glm-5.4",
+    "deepseek-v4.1-flash",
+    "mimo-2.6-flash",
+    "claude-fable-5.2",
+    "gpt-6.3-astra"
+   ],
+   "catalog_count": 6,
+   "name": "aethercomputee",
+   "tier": "C-cho-verify",
+   "verdict": "Quota API 100K/ngay da can, cho verify Telegram mo 5M moi lay data Astra/GLM"
+  },
+  {
+   "name": "chatflowsai",
+   "tier": "C-chet",
+   "verdict": "401 USER_INACTIVE, acc bi vo hieu"
+  },
+  {
+   "in_team": false,
+   "name": "lotus",
+   "tier": "C-bo",
+   "verdict": "Khong co Astra 6.3, flagship quang cao 502, khong lay data"
+  },
+  {
+   "name": "gemini-official",
+   "team_model": "gemini-flash-latest",
+   "slope": [
+    1,
+    4,
+    3,
+    11,
+    9
+   ],
+   "tier": "A",
+   "verdict": "API chinh thuc qua Tailscale IP nha (datacenter bi chan vung), countTokens slope sach, moc ho Gemini/Gemma"
+  },
+  {
+   "name": "asterport",
+   "catalog_count": 5,
+   "composite": null,
+   "hidden_tokens": 284,
+   "score": "1/3 standard-light",
+   "slope": [
+    1,
+    5,
+    5,
+    4,
+    9
+   ],
+   "team_model": "deepseek-v4.1-flash",
+   "tier": "B",
+   "verdict": "REAL-FAMILY DeepSeek: slope exact 1/5/5/4/9 conf97, numprint vao cum da so, nhung bat buoc function tools, hidden ~284, capability light 1/3; lay data slope/numprint, chua nh\u00e9t project quan trong"
+  },
+  {
+   "name": "evilrouter",
+   "tier": "C-chua-uy-tin",
+   "catalog_count": 30,
+   "team_model": "gpt-6.3-astra / claude-sonnet-5-6 / claude-opus-5-6 (3 con goi duoc, con lai quota 0 du dashboard 20)",
+   "verdict": "UNKNOWN/nghi van 31/12/2026: Astra slope [0.9,0.9,4.4,2.025,9.45] OUTLIER-SUSPECT so cum da so gpt_o200k [1,4,4,4,9] (20 provider); Claude slope [1.75,1.75,5.425,2,15.575] Sonnet=Opus y het, chua co cum da so Claude de doi chieu; capability 8/8 chi chung minh manh, khong chung minh dung nhan; numprint khong co moc Astra/Claude hang khac. Confidence <90, KHONG lam moc train, KHONG dua vao project, chua du chuan gan api-scout."
+  },
+  {
+   "name": "marsai",
+   "tier": "C-chua-uy-tin",
+   "team_model": "marsai/auto-free",
+   "catalog_count": 21,
+   "slope": [
+    1.175,
+    4.175,
+    3.9,
+    9.9,
+    8.175
+   ],
+   "hidden_tokens": 47,
+   "score": "8/8 auto-free deep 31/12",
+   "verdict": "UNKNOWN/nghi van 31/12/2026: auto-free slope doi giua 2 lan do + camo PROBE-ROUTING-SUSPECT, numprint nam cum chung DeepSeek (dist_maj=0 khong du tin xac minh nhan); claude-opus-4-7/4-8 slope [1,4,4,4,9] ho o200k hidden1243, deep/numprint 503; opus-5/5-5/sonnet ptok=1 slope rac; MiniMax 503, Llama 429 chua co data. KHONG lam moc train, chua du chuan api-scout/project."
+  },
+  {
+   "name": "fluxstore",
+   "tier": "C-chua-uy-tin",
+   "note": "2026-12-31 slope luna/sol/astra trung [2.75,2.5,1.25,2.5,5.25] lech o200k, FAKE-OR-UNKNOWN/OUTLIER-SUSPECT, capability chua do duoc vi 429/401, dung do theo yeu cau Nguyen, khong lam moc train"
+  }
+ ],
+ "slope_units_order": [
+  "strawberry",
+  "viet",
+  "emoji",
+  "digits",
+  "code"
+ ],
+ "updated": "2026-12-30 12:42 +0000 eazydata chryseal slexer newkeys",
+ "numprint_clusters": {
+  "ts": "2026-12-30T07:42:01+0000",
+  "files": [
+   "numprint-asterport-1798594560.json",
+   "numprint-asterport-1798594775.json",
+   "numprint-asterport-1798595510.json",
+   "numprint-asterport-1798595634.json",
+   "numprint-asterport-1798595757.json",
+   "numprint-asterport-1798595880.json",
+   "numprint-inferdex-1798614911.json",
+   "numprint-inferdex-1798615379.json",
+   "numprint-megaseek-1798593942.json",
+   "numprint-sybil-1798593900.json",
+   "numprint-vaaya-1798593964.json",
+   "numprint-yuian-1798593874.json",
+   "numprint-zro-1798593917.json"
+  ],
+  "clusters": [
+   [
+    "asterport/deepseek-v4.1-flash",
+    "inferdex/inferdex/deepseek-v4.1-flash-1214-batch:free",
+    "inferdex/inferdex/deepseek-v4.1-flash-1214-flex:free",
+    "sybil/deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "yuian/deepseek/deepseek-v4.1-flash-1214",
+    "megaseek/deepseek-v4.1-flash",
+    "vaaya/vaaya/free"
+   ]
+  ],
+  "majority": [
+   "asterport/deepseek-v4.1-flash",
+   "inferdex/inferdex/deepseek-v4.1-flash-1214-batch:free",
+   "inferdex/inferdex/deepseek-v4.1-flash-1214-flex:free",
+   "sybil/deepseek-ai/DeepSeek-V4.1-Flash-1214",
+   "yuian/deepseek/deepseek-v4.1-flash-1214",
+   "megaseek/deepseek-v4.1-flash",
+   "vaaya/vaaya/free"
+  ],
+  "is_majority": true,
+  "threshold": 0.18,
+  "centroid": {
+   "mean": 175.85714285714286,
+   "sd": 103.17142857142858,
+   "entropy_binned_bits": 5.144857142857142,
+   "round10_pct": 5.1571428571428575,
+   "low_third_pct": 35.285714285714285,
+   "high_third_pct": 33.18571428571429,
+   "pooled_n": 4507,
+   "pooled_features": {
+    "n": 4507,
+    "unique": 355,
+    "unique_ratio": 0.079,
+    "mean": 174.4,
+    "sd": 103.7,
+    "min": 1,
+    "max": 355,
+    "entropy_exact_bits": 8.434,
+    "entropy_binned_bits": 5.159,
+    "last_digit_entropy_bits": 3.311,
+    "round10_pct": 6.7,
+    "round5_pct": 16.2,
+    "low_third_pct": 35.9,
+    "high_third_pct": 32.7,
+    "adjacent_repeat_pct": 0.11,
+    "favourites": [],
+    "top10": [
+     [
+      354,
+      19
+     ],
+     [
+      97,
+      18
+     ],
+     [
+      336,
+      18
+     ],
+     [
+      58,
+      18
+     ],
+     [
+      19,
+      18
+     ],
+     [
+      72,
+      18
+     ],
+     [
+      300,
+      18
+     ],
+     [
+      76,
+      17
+     ],
+     [
+      63,
+      17
+     ],
+     [
+      84,
+      17
+     ]
+    ],
+    "avoided_count": 0
+   },
+   "hist_binned": [
+    0.02440647881073885,
+    0.031062791213667628,
+    0.029065897492788994,
+    0.030175282893277124,
+    0.030175282893277124,
+    0.033281562014643884,
+    0.03416907033503439,
+    0.03172842245396051,
+    0.03172842245396051,
+    0.03150654537386288,
+    0.029065897492788994,
+    0.027512757932105614,
+    0.027069003771910363,
+    0.0299534058131795,
+    0.027956512092300864,
+    0.02662524961171511,
+    0.025959618371422234,
+    0.025293987131129354,
+    0.025737741291324605,
+    0.024184601730641225,
+    0.02507211005103173,
+    0.026403372531617484,
+    0.02618149545151986,
+    0.025737741291324605,
+    0.02662524961171511,
+    0.02773463501220324,
+    0.027069003771910363,
+    0.026847126691812735,
+    0.029509651652984248,
+    0.028622143332593743,
+    0.028178389172398493,
+    0.02618149545151986,
+    0.02507211005103173,
+    0.029509651652984248,
+    0.029509651652984248,
+    0.015087641446638562
+   ]
+  },
+  "verdicts": {
+   "asterport/deepseek-v4.1-flash": "MAJORITY-CLUSTER",
+   "inferdex/inferdex/deepseek-v4.1-flash-1214-batch:free": "MAJORITY-CLUSTER",
+   "inferdex/inferdex/deepseek-v4.1-flash-1214-flex:free": "MAJORITY-CLUSTER",
+   "megaseek/deepseek-v4.1-flash": "MAJORITY-CLUSTER",
+   "sybil/deepseek-ai/DeepSeek-V4.1-Flash-1214": "MAJORITY-CLUSTER",
+   "vaaya/vaaya/free": "MAJORITY-CLUSTER",
+   "yuian/deepseek/deepseek-v4.1-flash-1214": "MAJORITY-CLUSTER"
+  }
+ },
+ "majority_slope_clusters": {
+  "glm": {
+   "providers": [
+    "adaption/glm-5.3-flash",
+    "aethernodes/coding-glm-5.3-free",
+    "asterport/glm-5.3-flash",
+    "nous/z-ai/glm-5.3-flash",
+    "pixrouter/z-ai/glm-5.3",
+    "sybil/zai-org/GLM-5.3-Flash"
+   ],
+   "majority": [
+    "adaption/glm-5.3-flash",
+    "asterport/glm-5.3-flash",
+    "pixrouter/z-ai/glm-5.3",
+    "sybil/zai-org/GLM-5.3-Flash"
+   ],
+   "plurality": [
+    "adaption/glm-5.3-flash",
+    "asterport/glm-5.3-flash",
+    "pixrouter/z-ai/glm-5.3",
+    "sybil/zai-org/GLM-5.3-Flash"
+   ],
+   "is_majority": true,
+   "centroid_slope": [
+    1.0,
+    5.0,
+    4.0,
+    6.0,
+    9.0
+   ],
+   "verdicts": {
+    "adaption/glm-5.3-flash": {
+     "verdict": "MAJORITY-CLUSTER",
+     "slope": [
+      1.0,
+      5.0,
+      4.0,
+      6.0,
+      9.0
+     ],
+     "model": "glm-5.3-flash"
+    },
+    "aethernodes/coding-glm-5.3-free": {
+     "verdict": "OUTLIER-SUSPECT",
+     "slope": [
+      2.75,
+      2.5,
+      0.75,
+      2.5,
+      5.25
+     ],
+     "model": "coding-glm-5.3-free"
+    },
+    "asterport/glm-5.3-flash": {
+     "verdict": "MAJORITY-CLUSTER",
+     "slope": [
+      1.0,
+      5.0,
+      4.0,
+      6.0,
+      9.0
+     ],
+     "model": "glm-5.3-flash"
+    },
+    "nous/z-ai/glm-5.3-flash": {
+     "verdict": "OUTLIER-SUSPECT",
+     "slope": [
+      1.0,
+      5.0,
+      5.0,
+      4.0,
+      9.0
+     ],
+     "model": "z-ai/glm-5.3-flash"
+    },
+    "pixrouter/z-ai/glm-5.3": {
+     "verdict": "MAJORITY-CLUSTER",
+     "slope": [
+      1.0,
+      5.0,
+      4.0,
+      6.0,
+      9.0
+     ],
+     "model": "z-ai/glm-5.3"
+    },
+    "sybil/zai-org/GLM-5.3-Flash": {
+     "verdict": "MAJORITY-CLUSTER",
+     "slope": [
+      1.0,
+      5.0,
+      4.0,
+      6.0,
+      9.0
+     ],
+     "model": "zai-org/GLM-5.3-Flash"
+    }
+   }
+  },
+  "qwen": {
+   "providers": [
+    "adaption/qwen3.5-397b",
+    "aethernodes/qwen3.8-max",
+    "fujcloud7/qwen4-35b-a3b-uncensored",
+    "nous/qwen/qwen-3.8-max",
+    "pixrouter/qwen/qwen4-max",
+    "sybil/Qwen/Qwen3.8-27B-FP8",
+    "xkiro/qwen/qwen-plus-2025-07-28:free",
+    "xkiro/qwen/qwen3-coder-plus:free",
+    "xkiro/qwen/qwen3-max:free",
+    "xkiro/qwen/qwen3-omni-flash:free",
+    "xkiro/qwen/qwen3-vl-plus:free",
+    "xkiro/qwen/qwen3.5-397b-a17b:free",
+    "xkiro/qwen/qwen3.5-flash:free",
+    "xkiro/qwen/qwen3.5-omni-flash:free",
+    "yuian/qwen/qwen3.8-27b",
+    "xkiro"
+   ],
+   "majority": [],
+   "plurality": [
+    "adaption/qwen3.5-397b",
+    "aethernodes/qwen3.8-max",
+    "fujcloud7/qwen4-35b-a3b-uncensored",
+    "sybil/Qwen/Qwen3.8-27B-FP8",
+    "xkiro/qwen/qwen-plus-2025-07-28:free",
+    "xkiro/qwen/qwen3-omni-flash:free",
+    "xkiro/qwen/qwen3.5-omni-flash:free",
+    "yuian/qwen/qwen3.8-27b"
+   ],
+   "is_majority": false,
+   "centroid_slope": [
+    1.022,
+    2.022,
+    6.022,
+    10.022,
+    9.022
+   ],
+   "verdicts": {
+    "adaption/qwen3.5-397b": {
+     "verdict": "UNKNOWN-NO-MAJORITY",
+     "slope": [
+      1.025,
+      2.025,
+      6.025,
+      10.025,
+      9.025
+     ],
+     "model": "qwen3.5-397b"
+    },
+    "aethernodes/qwen3.8-max": {
+     "verdict": "UNKNOWN-NO-MAJORITY",
+     "slope": [
+      1.025,
+      2.025,
+      6.025,
+      10.025,
+      9.025
+     ],
+     "model": "qwen3.8-max"
+    },
+    "fujcloud7/qwen4-35b-a3b-uncensored": {
+     "verdict": "UNKNOWN-NO-MAJORITY",
+     "slope": [
+      1.0,
+      2.0,
+      6.0,
+      10.0,
+      9.0
+     ],
+     "model": "qwen4-35b-a3b-uncensored"
+    },
+    "nous/qwen/qwen-3.8-max": {
+     "verdict": "UNKNOWN-NO-MAJORITY",
+     "slope": [
+      2.75,
+      2.5,
+      1.25,
+      2.5,
+      5.25
+     ],
+     "model": "qwen/qwen-3.8-max"
+    },
+    "pixrouter/qwen/qwen4-max": {
+     "verdict": "UNKNOWN-NO-MAJORITY",
+     "slope": [
+      1.0,
+      5.0,
+      5.0,
+      4.0,
+      8.375
+     ],
+     "model": "qwen/qwen4-max"
+    },
+    "sybil/Qwen/Qwen3.8-27B-FP8": {
+     "verdict": "UNKNOWN-NO-MAJORITY",
+     "slope": [
+      1.025,
+      2.025,
+      6.025,
+      10.025,
+      9.025
+     ],
+     "model": "Qwen/Qwen3.8-27B-FP8"
+    },
+    "xkiro/qwen/qwen-plus-2025-07-28:free": {
+     "verdict": "UNKNOWN-NO-MAJORITY",
+     "slope": [
+      1.025,
+      2.025,
+      6.025,
+      10.025,
+      9.025
+     ],
+     "model": "qwen/qwen-plus-2025-07-28:free"
+    },
+    "xkiro/qwen/qwen3-coder-plus:free": {
+     "verdict": "UNKNOWN-NO-MAJORITY",
+     "slope": [
+      1.025,
+      2.025,
+      3.5,
+      10.025,
+      9.025
+     ],
+     "model": "qwen/qwen3-coder-plus:free"
+    },
+    "xkiro/qwen/qwen3-max:free": {
+     "verdict": "UNKNOWN-NO-MAJORITY",
+     "slope": [
+      1.5,
+      2.5,
+      6.5,
+      10.5,
+      9.5
+     ],
+     "model": "qwen/qwen3-max:free"
+    },
+    "xkiro/qwen/qwen3-omni-flash:free": {
+     "verdict": "UNKNOWN-NO-MAJORITY",
+     "slope": [
+      1.025,
+      2.025,
+      6.025,
+      10.025,
+      9.025
+     ],
+     "model": "qwen/qwen3-omni-flash:free"
+    },
+    "xkiro/qwen/qwen3-vl-plus:free": {
+     "verdict": "UNKNOWN-NO-MAJORITY",
+     "slope": [
+      1.025,
+      2.025,
+      6.025,
+      3.825,
+      9.025
+     ],
+     "model": "qwen/qwen3-vl-plus:free"
+    },
+    "xkiro/qwen/qwen3.5-397b-a17b:free": {
+     "verdict": "UNKNOWN-NO-MAJORITY",
+     "slope": [
+      1.025,
+      5.3,
+      6.025,
+      10.025,
+      9.025
+     ],
+     "model": "qwen/qwen3.5-397b-a17b:free"
+    },
+    "xkiro/qwen/qwen3.5-flash:free": {
+     "verdict": "UNKNOWN-NO-MAJORITY",
+     "slope": [
+      1.025,
+      5.5,
+      1.0,
+      3.525,
+      9.025
+     ],
+     "model": "qwen/qwen3.5-flash:free"
+    },
+    "xkiro/qwen/qwen3.5-omni-flash:free": {
+     "verdict": "UNKNOWN-NO-MAJORITY",
+     "slope": [
+      1.025,
+      2.025,
+      6.025,
+      10.025,
+      9.025
+     ],
+     "model": "qwen/qwen3.5-omni-flash:free"
+    },
+    "yuian/qwen/qwen3.8-27b": {
+     "verdict": "UNKNOWN-NO-MAJORITY",
+     "slope": [
+      1.025,
+      2.025,
+      6.025,
+      10.025,
+      9.025
+     ],
+     "model": "qwen/qwen3.8-27b"
+    },
+    "xkiro": {
+     "verdict": "UNKNOWN-NO-MAJORITY",
+     "slope": [
+      1,
+      2,
+      6,
+      11,
+      8
+     ],
+     "model": "qwen/qwen3.8-omni-flash:free"
+    }
+   }
+  },
+  "deepseek": {
+   "providers": [
+    "aethernodes/deepseek-v4-pro",
+    "aethernodes/deepseek-v4.1-flash",
+    "agentrouter/deepseek-v4.1-flash",
+    "asterport/deepseek-v4-flash",
+    "asterport/deepseek-v4.1-flash",
+    "fujcloud7/deepseek-v4-pro",
+    "hms/deepseek-v4.1-flash-free",
+    "inferdex/inferdex/deepseek-v4.1-flash-1214-batch:free",
+    "inferdex/inferdex/deepseek-v4.1-flash-1214-flex:free",
+    "nous/deepseek-ai/deepseek-v4.1-flash-1214",
+    "nous/nous/deepseek-v4.1-flash-1214-free",
+    "pixrouter/deepseek/deepseek-v4.1-flash",
+    "salgrouter/deepseek-4.1-flash-1214-uncensored",
+    "slexer/deepseek-v4.1-flash-1214",
+    "swiftrelay/deepseek-v4.1-flash-1214",
+    "vaaya/deepseek/deepseek-v4.1-flash:free",
+    "videotron/deepseek-v4.1-flash",
+    "vyce/deepseek-v4.1-flash-1214",
+    "zro/deepseek-v4.1-flash",
+    "yuian",
+    "agentrouter",
+    "sybil",
+    "adaption",
+    "vaaya",
+    "zro",
+    "asterport"
+   ],
+   "majority": [
+    "aethernodes/deepseek-v4.1-flash",
+    "asterport/deepseek-v4-flash",
+    "asterport/deepseek-v4.1-flash",
+    "fujcloud7/deepseek-v4-pro",
+    "hms/deepseek-v4.1-flash-free",
+    "inferdex/inferdex/deepseek-v4.1-flash-1214-flex:free",
+    "nous/deepseek-ai/deepseek-v4.1-flash-1214",
+    "pixrouter/deepseek/deepseek-v4.1-flash",
+    "slexer/deepseek-v4.1-flash-1214",
+    "swiftrelay/deepseek-v4.1-flash-1214",
+    "vaaya/deepseek/deepseek-v4.1-flash:free",
+    "vyce/deepseek-v4.1-flash-1214",
+    "zro/deepseek-v4.1-flash",
+    "yuian",
+    "agentrouter",
+    "sybil",
+    "adaption",
+    "zro",
+    "asterport"
+   ],
+   "plurality": [
+    "aethernodes/deepseek-v4.1-flash",
+    "asterport/deepseek-v4-flash",
+    "asterport/deepseek-v4.1-flash",
+    "fujcloud7/deepseek-v4-pro",
+    "hms/deepseek-v4.1-flash-free",
+    "inferdex/inferdex/deepseek-v4.1-flash-1214-flex:free",
+    "nous/deepseek-ai/deepseek-v4.1-flash-1214",
+    "pixrouter/deepseek/deepseek-v4.1-flash",
+    "slexer/deepseek-v4.1-flash-1214",
+    "swiftrelay/deepseek-v4.1-flash-1214",
+    "vaaya/deepseek/deepseek-v4.1-flash:free",
+    "vyce/deepseek-v4.1-flash-1214",
+    "zro/deepseek-v4.1-flash",
+    "yuian",
+    "agentrouter",
+    "sybil",
+    "adaption",
+    "zro",
+    "asterport"
+   ],
+   "is_majority": true,
+   "centroid_slope": [
+    1.005,
+    4.994,
+    5.0,
+    4.011,
+    8.992
+   ],
+   "verdicts": {
+    "aethernodes/deepseek-v4-pro": {
+     "verdict": "OUTLIER-SUSPECT",
+     "slope": [
+      18.775,
+      2.5,
+      6.6,
+      21.775,
+      26.775
+     ],
+     "model": "deepseek-v4-pro"
+    },
+    "aethernodes/deepseek-v4.1-flash": {
+     "verdict": "MAJORITY-CLUSTER",
+     "slope": [
+      1.0,
+      5.0,
+      5.0,
+      4.0,
+      9.0
+     ],
+     "model": "deepseek-v4.1-flash"
+    },
+    "agentrouter/deepseek-v4.1-flash": {
+     "verdict": "OUTLIER-SUSPECT",
+     "slope": [
+      1.0,
+      null,
+      5.0,
+      0.8,
+      9.0
+     ],
+     "model": "deepseek-v4.1-flash"
+    },
+    "asterport/deepseek-v4-flash": {
+     "verdict": "MAJORITY-CLUSTER",
+     "slope": [
+      1.0,
+      5.0,
+      5.0,
+      4.0,
+      9.0
+     ],
+     "model": "deepseek-v4-flash"
+    },
+    "asterport/deepseek-v4.1-flash": {
+     "verdict": "MAJORITY-CLUSTER",
+     "slope": [
+      1.0,
+      5.0,
+      5.0,
+      4.0,
+      9.0
+     ],
+     "model": "deepseek-v4.1-flash"
+    },
+    "fujcloud7/deepseek-v4-pro": {
+     "verdict": "MAJORITY-CLUSTER",
+     "slope": [
+      1.0,
+      5.0,
+      5.0,
+      4.0,
+      9.0
+     ],
+     "model": "deepseek-v4-pro"
+    },
+    "hms/deepseek-v4.1-flash-free": {
+     "verdict": "MAJORITY-CLUSTER",
+     "slope": [
+      1.1,
+      4.9,
+      5.0,
+      4.2,
+      8.85
+     ],
+     "model": "deepseek-v4.1-flash-free"
+    },
+    "inferdex/inferdex/deepseek-v4.1-flash-1214-batch:free": {
+     "verdict": "OUTLIER-SUSPECT",
+     "slope": [
+      0.9,
+      4.85,
+      4.65,
+      4.05,
+      8.8
+     ],
+     "model": "inferdex/deepseek-v4.1-flash-1214-batch:free"
+    },
+    "inferdex/inferdex/deepseek-v4.1-flash-1214-flex:free": {
+     "verdict": "MAJORITY-CLUSTER",
+     "slope": [
+      1.0,
+      5.0,
+      5.0,
+      4.0,
+      9.0
+     ],
+     "model": "inferdex/deepseek-v4.1-flash-1214-flex:free"
+    },
+    "nous/deepseek-ai/deepseek-v4.1-flash-1214": {
+     "verdict": "MAJORITY-CLUSTER",
+     "slope": [
+      1.0,
+      5.0,
+      5.0,
+      4.0,
+      9.0
+     ],
+     "model": "deepseek-ai/deepseek-v4.1-flash-1214"
+    },
+    "nous/nous/deepseek-v4.1-flash-1214-free": {
+     "verdict": "OUTLIER-SUSPECT",
+     "slope": [
+      2.75,
+      2.5,
+      5.45,
+      4.45,
+      5.25
+     ],
+     "model": "nous/deepseek-v4.1-flash-1214-free"
+    },
+    "pixrouter/deepseek/deepseek-v4.1-flash": {
+     "verdict": "MAJORITY-CLUSTER",
+     "slope": [
+      1.0,
+      5.0,
+      5.0,
+      4.0,
+      9.0
+     ],
+     "model": "deepseek/deepseek-v4.1-flash"
+    },
+    "salgrouter/deepseek-4.1-flash-1214-uncensored": {
+     "verdict": "UNKNOWN-INSUFFICIENT",
+     "slope": [
+      1.0,
+      null,
+      null,
+      null,
+      null
+     ],
+     "model": "deepseek-4.1-flash-1214-uncensored"
+    },
+    "slexer/deepseek-v4.1-flash-1214": {
+     "verdict": "MAJORITY-CLUSTER",
+     "slope": [
+      1.0,
+      5.0,
+      5.0,
+      4.0,
+      9.0
+     ],
+     "model": "deepseek-v4.1-flash-1214"
+    },
+    "swiftrelay/deepseek-v4.1-flash-1214": {
+     "verdict": "MAJORITY-CLUSTER",
+     "slope": [
+      1.0,
+      5.0,
+      5.0,
+      4.0,
+      9.0
+     ],
+     "model": "deepseek-v4.1-flash-1214"
+    },
+    "vaaya/deepseek/deepseek-v4.1-flash:free": {
+     "verdict": "MAJORITY-CLUSTER",
+     "slope": [
+      1.0,
+      5.0,
+      5.0,
+      4.0,
+      9.0
+     ],
+     "model": "deepseek/deepseek-v4.1-flash:free"
+    },
+    "videotron/deepseek-v4.1-flash": {
+     "verdict": "OUTLIER-SUSPECT",
+     "slope": [
+      -139.8,
+      17.8,
+      -71.8,
+      -140.0,
+      -131.8
+     ],
+     "model": "deepseek-v4.1-flash"
+    },
+    "vyce/deepseek-v4.1-flash-1214": {
+     "verdict": "MAJORITY-CLUSTER",
+     "slope": [
+      1.0,
+      5.0,
+      5.0,
+      4.0,
+      9.0
+     ],
+     "model": "deepseek-v4.1-flash-1214"
+    },
+    "zro/deepseek-v4.1-flash": {
+     "verdict": "MAJORITY-CLUSTER",
+     "slope": [
+      1.0,
+      5.0,
+      5.0,
+      4.0,
+      9.0
+     ],
+     "model": "deepseek-v4.1-flash"
+    },
+    "yuian": {
+     "verdict": "MAJORITY-CLUSTER",
+     "slope": [
+      1,
+      5,
+      5,
+      4,
+      9
+     ],
+     "model": "deepseek/deepseek-v4.1-flash-1214"
+    },
+    "agentrouter": {
+     "verdict": "MAJORITY-CLUSTER",
+     "slope": [
+      1,
+      null,
+      5,
+      4,
+      9
+     ],
+     "model": "deepseek-v4.1-flash"
+    },
+    "sybil": {
+     "verdict": "MAJORITY-CLUSTER",
+     "slope": [
+      1,
+      5,
+      5,
+      4,
+      9
+     ],
+     "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214"
+    },
+    "adaption": {
+     "verdict": "MAJORITY-CLUSTER",
+     "slope": [
+      1,
+      5,
+      5,
+      4,
+      9
+     ],
+     "model": "deepseek-v4.1-flash-1017"
+    },
+    "vaaya": {
+     "verdict": "OUTLIER-SUSPECT",
+     "slope": [
+      1,
+      5,
+      5,
+      5,
+      8
+     ],
+     "model": "vaaya/free -> resp deepseek/deepseek-v4.1-flash:free"
+    },
+    "zro": {
+     "verdict": "MAJORITY-CLUSTER",
+     "slope": [
+      1,
+      5,
+      5,
+      4,
+      9
+     ],
+     "model": "deepseek-v4.1-flash"
+    },
+    "asterport": {
+     "verdict": "MAJORITY-CLUSTER",
+     "slope": [
+      1,
+      5,
+      5,
+      4,
+      9
+     ],
+     "model": "deepseek-v4.1-flash"
+    }
+   }
+  },
+  "gemini_gemma": {
+   "providers": [
+    "aethernodes/gemini-3.5-flash-lite",
+    "aethernodes/gemini-4-carbon",
+    "aethernodes/gemini-free-combo",
+    "kie/gemini-4-carbon",
+    "kie/gemini-4-hydrogen",
+    "kie/gemini-4-neon",
+    "nous/google/gemini-3.6-flash",
+    "pixrouter/google/gemini-3.8-flash",
+    "vaaya/google/gemma-4-26b-a4b-it:free",
+    "gemini-official"
+   ],
+   "majority": [],
+   "plurality": [
+    "aethernodes/gemini-3.5-flash-lite",
+    "aethernodes/gemini-free-combo",
+    "nous/google/gemini-3.6-flash",
+    "vaaya/google/gemma-4-26b-a4b-it:free"
+   ],
+   "is_majority": false,
+   "centroid_slope": [
+    1.006,
+    4.006,
+    3.006,
+    10.006,
+    10.006
+   ],
+   "verdicts": {
+    "aethernodes/gemini-3.5-flash-lite": {
+     "verdict": "UNKNOWN-NO-MAJORITY",
+     "slope": [
+      1.0,
+      4.0,
+      3.0,
+      10.0,
+      10.0
+     ],
+     "model": "gemini-3.5-flash-lite"
+    },
+    "aethernodes/gemini-4-carbon": {
+     "verdict": "UNKNOWN-NO-MAJORITY",
+     "slope": [
+      1.025,
+      3.025,
+      3.025,
+      10.025,
+      10.025
+     ],
+     "model": "gemini-4-carbon"
+    },
+    "aethernodes/gemini-free-combo": {
+     "verdict": "UNKNOWN-NO-MAJORITY",
+     "slope": [
+      1.0,
+      4.0,
+      3.0,
+      10.0,
+      10.0
+     ],
+     "model": "gemini-free-combo"
+    },
+    "kie/gemini-4-carbon": {
+     "verdict": "UNKNOWN-NO-MAJORITY",
+     "slope": [
+      1.0,
+      3.0,
+      3.0,
+      10.0,
+      10.0
+     ],
+     "model": "gemini-4-carbon"
+    },
+    "kie/gemini-4-hydrogen": {
+     "verdict": "UNKNOWN-NO-MAJORITY",
+     "slope": [
+      1.0,
+      3.0,
+      3.0,
+      10.0,
+      10.0
+     ],
+     "model": "gemini-4-hydrogen"
+    },
+    "kie/gemini-4-neon": {
+     "verdict": "UNKNOWN-NO-MAJORITY",
+     "slope": [
+      1.0,
+      3.0,
+      3.0,
+      10.0,
+      10.0
+     ],
+     "model": "gemini-4-neon"
+    },
+    "nous/google/gemini-3.6-flash": {
+     "verdict": "UNKNOWN-NO-MAJORITY",
+     "slope": [
+      1.0,
+      4.0,
+      3.0,
+      10.0,
+      10.0
+     ],
+     "model": "google/gemini-3.6-flash"
+    },
+    "pixrouter/google/gemini-3.8-flash": {
+     "verdict": "UNKNOWN-NO-MAJORITY",
+     "slope": [
+      1.0,
+      5.0,
+      4.375,
+      4.0,
+      9.0
+     ],
+     "model": "google/gemini-3.8-flash"
+    },
+    "vaaya/google/gemma-4-26b-a4b-it:free": {
+     "verdict": "UNKNOWN-NO-MAJORITY",
+     "slope": [
+      1.025,
+      4.025,
+      3.025,
+      10.025,
+      10.025
+     ],
+     "model": "google/gemma-4-26b-a4b-it:free"
+    },
+    "gemini-official": {
+     "verdict": "UNKNOWN-NO-MAJORITY",
+     "slope": [
+      1,
+      4,
+      3,
+      11,
+      9
+     ],
+     "model": "gemini-flash-latest"
+    }
+   }
+  },
+  "gpt_o200k": {
+   "providers": [
+    "aethernodes/gpt-6.2-sol",
+    "aethernodes/gpt-oss-120b",
+    "cerebras/gpt-oss-120b",
+    "groq/openai/gpt-oss-120b",
+    "hexgateway/gpt-6.2-sol",
+    "nous/openai/gpt-oss-120b",
+    "pixrouter/openai/gpt-6.2-sol",
+    "pixrouter/openai/gpt-oss-120b:free",
+    "slexer/gpt-6.1-sol",
+    "srimpz/gpt-6-astra",
+    "srimpz/gpt-6-sol",
+    "srimpz/gpt-6.1-sol",
+    "sybil/openai/gpt-oss-120b",
+    "vaaya/openai/gpt-oss-120b:free",
+    "vaaya/openai/gpt-oss-20b:free",
+    "vyce/gpt-6-luna",
+    "turborouter",
+    "cerebras",
+    "anymodel",
+    "swiftrelay",
+    "omniai"
+   ],
+   "majority": [
+    "aethernodes/gpt-oss-120b",
+    "cerebras/gpt-oss-120b",
+    "groq/openai/gpt-oss-120b",
+    "nous/openai/gpt-oss-120b",
+    "slexer/gpt-6.1-sol",
+    "srimpz/gpt-6-astra",
+    "srimpz/gpt-6-sol",
+    "srimpz/gpt-6.1-sol",
+    "sybil/openai/gpt-oss-120b",
+    "vaaya/openai/gpt-oss-120b:free",
+    "vaaya/openai/gpt-oss-20b:free",
+    "vyce/gpt-6-luna",
+    "turborouter",
+    "cerebras"
+   ],
+   "plurality": [
+    "aethernodes/gpt-oss-120b",
+    "cerebras/gpt-oss-120b",
+    "groq/openai/gpt-oss-120b",
+    "nous/openai/gpt-oss-120b",
+    "slexer/gpt-6.1-sol",
+    "srimpz/gpt-6-astra",
+    "srimpz/gpt-6-sol",
+    "srimpz/gpt-6.1-sol",
+    "sybil/openai/gpt-oss-120b",
+    "vaaya/openai/gpt-oss-120b:free",
+    "vaaya/openai/gpt-oss-20b:free",
+    "vyce/gpt-6-luna",
+    "turborouter",
+    "cerebras"
+   ],
+   "is_majority": true,
+   "centroid_slope": [
+    1.0,
+    4.0,
+    4.0,
+    4.0,
+    9.0
+   ],
+   "verdicts": {
+    "aethernodes/gpt-6.2-sol": {
+     "verdict": "OUTLIER-SUSPECT",
+     "slope": [
+      1.025,
+      2.025,
+      6.025,
+      10.025,
+      null
+     ],
+     "model": "gpt-6.2-sol"
+    },
+    "aethernodes/gpt-oss-120b": {
+     "verdict": "MAJORITY-CLUSTER",
+     "slope": [
+      1.0,
+      4.0,
+      4.0,
+      4.0,
+      9.0
+     ],
+     "model": "gpt-oss-120b"
+    },
+    "cerebras/gpt-oss-120b": {
+     "verdict": "MAJORITY-CLUSTER",
+     "slope": [
+      1.0,
+      4.0,
+      4.0,
+      4.0,
+      null
+     ],
+     "model": "gpt-oss-120b"
+    },
+    "groq/openai/gpt-oss-120b": {
+     "verdict": "MAJORITY-CLUSTER",
+     "slope": [
+      1.0,
+      4.0,
+      4.0,
+      4.0,
+      9.0
+     ],
+     "model": "openai/gpt-oss-120b"
+    },
+    "hexgateway/gpt-6.2-sol": {
+     "verdict": "OUTLIER-SUSPECT",
+     "slope": [
+      1.0,
+      130.55,
+      130.55,
+      4.0,
+      null
+     ],
+     "model": "gpt-6.2-sol"
+    },
+    "nous/openai/gpt-oss-120b": {
+     "verdict": "MAJORITY-CLUSTER",
+     "slope": [
+      1.0,
+      4.0,
+      4.0,
+      4.0,
+      9.0
+     ],
+     "model": "openai/gpt-oss-120b"
+    },
+    "pixrouter/openai/gpt-6.2-sol": {
+     "verdict": "OUTLIER-SUSPECT",
+     "slope": [
+      1.0,
+      5.0,
+      5.0,
+      4.0,
+      9.0
+     ],
+     "model": "openai/gpt-6.2-sol"
+    },
+    "pixrouter/openai/gpt-oss-120b:free": {
+     "verdict": "OUTLIER-SUSPECT",
+     "slope": [
+      1.0,
+      5.0,
+      5.0,
+      4.0,
+      9.0
+     ],
+     "model": "openai/gpt-oss-120b:free"
+    },
+    "slexer/gpt-6.1-sol": {
+     "verdict": "MAJORITY-CLUSTER",
+     "slope": [
+      1.0,
+      4.0,
+      4.0,
+      null,
+      9.0
+     ],
+     "model": "gpt-6.1-sol"
+    },
+    "srimpz/gpt-6-astra": {
+     "verdict": "MAJORITY-CLUSTER",
+     "slope": [
+      1.0,
+      4.0,
+      4.0,
+      4.0,
+      9.0
+     ],
+     "model": "gpt-6-astra"
+    },
+    "srimpz/gpt-6-sol": {
+     "verdict": "MAJORITY-CLUSTER",
+     "slope": [
+      1.0,
+      4.0,
+      4.0,
+      4.0,
+      9.0
+     ],
+     "model": "gpt-6-sol"
+    },
+    "srimpz/gpt-6.1-sol": {
+     "verdict": "MAJORITY-CLUSTER",
+     "slope": [
+      1.0,
+      4.0,
+      4.0,
+      4.0,
+      9.0
+     ],
+     "model": "gpt-6.1-sol"
+    },
+    "sybil/openai/gpt-oss-120b": {
+     "verdict": "MAJORITY-CLUSTER",
+     "slope": [
+      1.0,
+      4.0,
+      4.0,
+      null,
+      null
+     ],
+     "model": "openai/gpt-oss-120b"
+    },
+    "vaaya/openai/gpt-oss-120b:free": {
+     "verdict": "MAJORITY-CLUSTER",
+     "slope": [
+      1.0,
+      4.0,
+      4.0,
+      4.0,
+      9.0
+     ],
+     "model": "openai/gpt-oss-120b:free"
+    },
+    "vaaya/openai/gpt-oss-20b:free": {
+     "verdict": "MAJORITY-CLUSTER",
+     "slope": [
+      1.0,
+      4.0,
+      4.0,
+      4.0,
+      9.0
+     ],
+     "model": "openai/gpt-oss-20b:free"
+    },
+    "vyce/gpt-6-luna": {
+     "verdict": "MAJORITY-CLUSTER",
+     "slope": [
+      1.0,
+      4.0,
+      4.0,
+      4.0,
+      9.0
+     ],
+     "model": "gpt-6-luna"
+    },
+    "turborouter": {
+     "verdict": "MAJORITY-CLUSTER",
+     "slope": [
+      1,
+      4,
+      4,
+      4,
+      9
+     ],
+     "model": "gpt-6-luna"
+    },
+    "cerebras": {
+     "verdict": "MAJORITY-CLUSTER",
+     "slope": [
+      1,
+      4,
+      4,
+      null,
+      null
+     ],
+     "model": "gpt-oss-120b"
+    },
+    "anymodel": {
+     "verdict": "OUTLIER-SUSPECT",
+     "slope": [
+      1,
+      4,
+      4,
+      5,
+      8
+     ],
+     "model": "gpt-6.2-sol (alias, catalog la cx/gpt-6.2-sol)"
+    },
+    "swiftrelay": {
+     "verdict": "OUTLIER-SUSPECT",
+     "slope": [
+      2.625,
+      3.9,
+      2.225,
+      2.375,
+      5.0
+     ],
+     "model": "gpt-6.3-astra"
+    },
+    "omniai": {
+     "verdict": "OUTLIER-SUSPECT",
+     "slope": [
+      2.625,
+      3.9,
+      2.225,
+      2.375,
+      5.0
+     ],
+     "model": "gpt-6.3-astra"
+    }
+   }
+  },
+  "nemotron": {
+   "providers": [
+    "anymodel/am/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "anymodel/am/nemotron-3-ultra-550b-a55b",
+    "anymodel/am/nemotron-3.5-lightning-30b-a3b",
+    "bluesminds"
+   ],
+   "majority": [
+    "anymodel/am/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "anymodel/am/nemotron-3-ultra-550b-a55b",
+    "anymodel/am/nemotron-3.5-lightning-30b-a3b"
+   ],
+   "plurality": [
+    "anymodel/am/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "anymodel/am/nemotron-3-ultra-550b-a55b",
+    "anymodel/am/nemotron-3.5-lightning-30b-a3b"
+   ],
+   "is_majority": true,
+   "centroid_slope": [
+    2.008,
+    5.008,
+    7.008,
+    10.008,
+    9.008
+   ],
+   "verdicts": {
+    "anymodel/am/nemotron-3-nano-omni-30b-a3b-reasoning": {
+     "verdict": "MAJORITY-CLUSTER",
+     "slope": [
+      2.025,
+      5.025,
+      7.025,
+      10.025,
+      9.025
+     ],
+     "model": "am/nemotron-3-nano-omni-30b-a3b-reasoning"
+    },
+    "anymodel/am/nemotron-3-ultra-550b-a55b": {
+     "verdict": "MAJORITY-CLUSTER",
+     "slope": [
+      2.0,
+      5.0,
+      7.0,
+      10.0,
+      9.0
+     ],
+     "model": "am/nemotron-3-ultra-550b-a55b"
+    },
+    "anymodel/am/nemotron-3.5-lightning-30b-a3b": {
+     "verdict": "MAJORITY-CLUSTER",
+     "slope": [
+      2.0,
+      5.0,
+      7.0,
+      10.0,
+      9.0
+     ],
+     "model": "am/nemotron-3.5-lightning-30b-a3b"
+    },
+    "bluesminds": {
+     "verdict": "OUTLIER-SUSPECT",
+     "slope": [
+      2,
+      5,
+      7,
+      11,
+      8
+     ],
+     "model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+    }
+   }
+  },
+  "unknown_label": {
+   "providers": [
+    "c2a-claude"
+   ],
+   "majority": [],
+   "plurality": [
+    "c2a-claude"
+   ],
+   "is_majority": false,
+   "centroid_slope": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    3.0
+   ],
+   "verdicts": {
+    "c2a-claude": {
+     "verdict": "UNKNOWN-NO-MAJORITY",
+     "slope": [
+      1,
+      1,
+      1,
+      1,
+      3
+     ],
+     "model": "claude-sonnet-5-6-high"
+    }
+   }
+  }
+ },
+ "model_records": [
+  {
+   "provider": "adaption",
+   "model": "glm-5.3-flash",
+   "date": "2026-12-30",
+   "slope": [
+    1.0,
+    5.0,
+    4.0,
+    6.0,
+    9.0
+   ],
+   "hidden_tokens": 10,
+   "family": "glm",
+   "confidence": 40,
+   "guess_verdict": "NEAR-FAMILY",
+   "free_reason": "env sweep 2026-12-30",
+   "catalog_count": 9
+  },
+  {
+   "provider": "adaption",
+   "model": "qwen3.5-397b",
+   "date": "2026-12-30",
+   "slope": [
+    1.025,
+    2.025,
+    6.025,
+    10.025,
+    9.025
+   ],
+   "hidden_tokens": 7,
+   "family": "qwen",
+   "confidence": 40,
+   "guess_verdict": "FAKE-OR-UNKNOWN",
+   "free_reason": "env sweep 2026-12-30",
+   "catalog_count": 9
+  },
+  {
+   "provider": "aerolink",
+   "model": "claude-fable-5-2",
+   "date": "2026-12-30",
+   "slope": [
+    1.0,
+    5.675,
+    3.675,
+    4.0,
+    8.675
+   ],
+   "slope_camo": {
+    "viet": 6.35,
+    "code": 9.0
+   },
+   "hidden_tokens": 448,
+   "base_input_tokens": 455,
+   "capability": "7/8",
+   "repeats_input": [
+    450,
+    450,
+    450
+   ],
+   "family": null,
+   "confidence": 0,
+   "guess_verdict": "UNKNOWN-NO-REFERENCE",
+   "catalog_count": 9,
+   "result_file": "results/aerolink-1798615253.json",
+   "note": "Aerolink chi Claude duong Claude goc, tong input+cache moi dung, do 30/12/2026, bai dung that 7/8 thieu goi cong cu"
+  },
+  {
+   "provider": "aerolink",
+   "model": "claude-opus-5",
+   "date": "2026-12-30",
+   "slope": [
+    1.025,
+    6.025,
+    4.0,
+    4.0,
+    9.675
+   ],
+   "slope_camo": {
+    "viet": 6.0,
+    "code": 9.025
+   },
+   "hidden_tokens": 409,
+   "base_input_tokens": 416,
+   "capability": "7/8",
+   "repeats_input": [
+    424,
+    424,
+    424
+   ],
+   "family": null,
+   "confidence": 0,
+   "guess_verdict": "UNKNOWN-NO-REFERENCE",
+   "catalog_count": 9,
+   "result_file": "results/aerolink-1798615253.json",
+   "note": "Aerolink chi Claude duong Claude goc, tong input+cache moi dung, do 30/12/2026, bai dung that 7/8 thieu goi cong cu"
+  },
+  {
+   "provider": "aerolink",
+   "model": "claude-opus-5-5",
+   "date": "2026-12-30",
+   "slope": [
+    1.0,
+    6.025,
+    4.0,
+    4.0,
+    9.025
+   ],
+   "slope_camo": {
+    "viet": 6.05,
+    "code": 9.025
+   },
+   "hidden_tokens": 413,
+   "base_input_tokens": 420,
+   "capability": "7/8",
+   "repeats_input": [
+    428,
+    428,
+    429
+   ],
+   "family": null,
+   "confidence": 0,
+   "guess_verdict": "UNKNOWN-NO-REFERENCE",
+   "catalog_count": 9,
+   "result_file": "results/aerolink-1798615253.json",
+   "note": "Aerolink chi Claude duong Claude goc, tong input+cache moi dung, do 30/12/2026, bai dung that 7/8 thieu goi cong cu"
+  },
+  {
+   "provider": "aerolink",
+   "model": "claude-sonnet-5-5",
+   "date": "2026-12-30",
+   "slope": [
+    1.0,
+    6.0,
+    4.0,
+    4.0,
+    9.0
+   ],
+   "slope_camo": {
+    "viet": 6.0,
+    "code": 9.0
+   },
+   "hidden_tokens": 439,
+   "base_input_tokens": 446,
+   "capability": "7/8",
+   "repeats_input": [
+    454,
+    454,
+    454
+   ],
+   "family": null,
+   "confidence": 0,
+   "guess_verdict": "UNKNOWN-NO-REFERENCE",
+   "catalog_count": 9,
+   "result_file": "results/aerolink-1798615253.json",
+   "note": "Aerolink chi Claude duong Claude goc, tong input+cache moi dung, do 30/12/2026, bai dung that 7/8 thieu goi cong cu"
+  },
+  {
+   "provider": "aethercomputee",
+   "model": "claude-fable-5.2",
+   "date": "2026-12-30",
+   "slope": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "hidden_tokens": null,
+   "family": null,
+   "confidence": 0,
+   "guess_verdict": "UNKNOWN-INVALID-SLOPE",
+   "last_attempt": {
+    "date": "2026-12-30",
+    "note": "thu lai 30/12/2026 gioi han luot cung luc 429, dung hang"
+   }
+  },
+  {
+   "provider": "aethercomputee",
+   "model": "glm-5.3-flash",
+   "date": "2026-12-30",
+   "slope": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "hidden_tokens": null,
+   "family": null,
+   "confidence": 0,
+   "guess_verdict": "UNKNOWN-INVALID-SLOPE",
+   "free_reason": "tier Free / Unmetered Allowance",
+   "catalog_count": 6
+  },
+  {
+   "provider": "aethercomputee",
+   "model": "mimo-2.6-flash",
+   "date": "2026-12-30",
+   "slope": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "hidden_tokens": null,
+   "family": null,
+   "confidence": 0,
+   "guess_verdict": "UNKNOWN-INVALID-SLOPE",
+   "free_reason": "tier Free / Unmetered Allowance",
+   "catalog_count": 6
+  },
+  {
+   "provider": "aethernodes",
+   "model": "claude-opus-4-8",
+   "date": "2026-12-30",
+   "slope": [
+    24.525,
+    7.05,
+    7.625,
+    4.025,
+    10.05
+   ],
+   "hidden_tokens": 8,
+   "family": "deepseek",
+   "confidence": 40,
+   "guess_verdict": "UNKNOWN-NO-REFERENCE",
+   "catalog_count": 181,
+   "result_file": "results/mfcheck-aethernodes-1798604332.json",
+   "note": "AetherNodes slope do 30/12/2026, gioi han 10 goi/phut, nhieu model ghi ruot co the thay doi"
+  },
+  {
+   "provider": "aethernodes",
+   "model": "claude-opus-5.5",
+   "date": "2026-12-30",
+   "slope": [
+    2.1,
+    8.4,
+    6.3,
+    3.15,
+    10.5
+   ],
+   "hidden_tokens": 66,
+   "family": "deepseek",
+   "confidence": 40,
+   "guess_verdict": "UNKNOWN-NO-REFERENCE",
+   "catalog_count": 184,
+   "result_file": "results/mfcheck-aethernodes-1798601792.json",
+   "note": "AetherNodes slope do 30/12/2026, gioi han 10 goi/phut, nhieu model ghi ruot co the thay doi"
+  },
+  {
+   "provider": "aethernodes",
+   "model": "claude-sonnet-4.6",
+   "date": "2026-12-30",
+   "slope": [
+    2.05,
+    7.05,
+    7.025,
+    4.025,
+    10.05
+   ],
+   "hidden_tokens": 4,
+   "family": "deepseek",
+   "confidence": 40,
+   "guess_verdict": "UNKNOWN-NO-REFERENCE",
+   "catalog_count": 181,
+   "result_file": "results/mfcheck-aethernodes-1798604240.json",
+   "note": "AetherNodes slope do 30/12/2026, gioi han 10 goi/phut, nhieu model ghi ruot co the thay doi"
+  },
+  {
+   "provider": "aethernodes",
+   "model": "coding-glm-5.3-free",
+   "date": "2026-12-30",
+   "slope": [
+    2.75,
+    2.5,
+    0.75,
+    2.5,
+    5.25
+   ],
+   "hidden_tokens": 17,
+   "family": "unknown_omni",
+   "confidence": 40,
+   "guess_verdict": "FAKE-OR-UNKNOWN",
+   "catalog_count": 185,
+   "result_file": "results/mfcheck-aethernodes-1798603076.json",
+   "note": "AetherNodes slope do 30/12/2026, gioi han 10 goi/phut, nhieu model ghi ruot co the thay doi"
+  },
+  {
+   "provider": "aethernodes",
+   "model": "deepseek-v4-pro",
+   "date": "2026-12-30",
+   "slope": [
+    18.775,
+    2.5,
+    6.6,
+    21.775,
+    26.775
+   ],
+   "hidden_tokens": 17,
+   "family": "qwen",
+   "confidence": 40,
+   "guess_verdict": "FAKE-OR-UNKNOWN",
+   "catalog_count": 185,
+   "result_file": "results/mfcheck-aethernodes-1798602992.json",
+   "note": "AetherNodes slope do 30/12/2026, gioi han 10 goi/phut, nhieu model ghi ruot co the thay doi"
+  },
+  {
+   "provider": "aethernodes",
+   "model": "deepseek-v4.1-flash",
+   "date": "2026-12-30",
+   "slope": [
+    1.0,
+    5.0,
+    5.0,
+    4.0,
+    9.0
+   ],
+   "slope_extended": {
+    "zh": 1.8,
+    "ja": 6.0,
+    "ar": 1.8,
+    "space": -0.1,
+    "base64": 11.8,
+    "hex": 4.8,
+    "code2": 9.8
+   },
+   "slope_camo": {
+    "strawberry": 1.025,
+    "viet": 4.85,
+    "digits": 4.025
+   },
+   "camo_flag": "CONSISTENT",
+   "hidden_tokens": 28,
+   "route_flag": "STABLE",
+   "capability": "8/8",
+   "capability_by_category": {
+    "math": {
+     "passed": 1,
+     "total": 1
+    },
+    "logic": {
+     "passed": 1,
+     "total": 1
+    },
+    "counting": {
+     "passed": 1,
+     "total": 1
+    },
+    "code": {
+     "passed": 1,
+     "total": 1
+    },
+    "json": {
+     "passed": 1,
+     "total": 1
+    },
+    "instruction": {
+     "passed": 1,
+     "total": 1
+    },
+    "tool": {
+     "passed": 1,
+     "total": 1
+    },
+    "context": {
+     "passed": 1,
+     "total": 1
+    }
+   },
+   "family": "deepseek",
+   "confidence": 97,
+   "guess_verdict": "REAL-CONSISTENT",
+   "composite_verdict": "REAL-CONSISTENT",
+   "composite_score": 98.9,
+   "catalog_count": 182
+  },
+  {
+   "provider": "aethernodes",
+   "model": "gemini-3.5-flash-lite",
+   "date": "2026-12-30",
+   "slope": [
+    1.0,
+    4.0,
+    3.0,
+    10.0,
+    10.0
+   ],
+   "hidden_tokens": 0,
+   "family": "gemini_gemma",
+   "confidence": 65,
+   "guess_verdict": "NEAR-FAMILY",
+   "catalog_count": 181,
+   "result_file": "results/mfcheck-aethernodes-1798604407.json",
+   "note": "AetherNodes slope do 30/12/2026, gioi han 10 goi/phut, nhieu model ghi ruot co the thay doi"
+  },
+  {
+   "provider": "aethernodes",
+   "model": "gemini-4-carbon",
+   "date": "2026-12-30",
+   "slope": [
+    1.025,
+    3.025,
+    3.025,
+    10.025,
+    10.025
+   ],
+   "hidden_tokens": 2034,
+   "family": "gemini_gemma",
+   "confidence": 40,
+   "guess_verdict": "FAKE-OR-UNKNOWN",
+   "catalog_count": 185,
+   "result_file": "results/mfcheck-aethernodes-1798602509.json",
+   "note": "AetherNodes slope do 30/12/2026, gioi han 10 goi/phut, nhieu model ghi ruot co the thay doi"
+  },
+  {
+   "provider": "aethernodes",
+   "model": "gemini-free-combo",
+   "date": "2026-12-30",
+   "slope": [
+    1.0,
+    4.0,
+    3.0,
+    10.0,
+    10.0
+   ],
+   "hidden_tokens": 2157,
+   "family": "gemini_gemma",
+   "confidence": 65,
+   "guess_verdict": "NEAR-FAMILY",
+   "catalog_count": 185,
+   "result_file": "results/mfcheck-aethernodes-1798602612.json",
+   "note": "AetherNodes slope do 30/12/2026, gioi han 10 goi/phut, nhieu model ghi ruot co the thay doi"
+  },
+  {
+   "provider": "aethernodes",
+   "model": "gpt-6.2-sol",
+   "date": "2026-12-30",
+   "slope": [
+    1.025,
+    2.025,
+    6.025,
+    10.025,
+    null
+   ],
+   "hidden_tokens": 1369,
+   "family": "qwen",
+   "confidence": 65,
+   "guess_verdict": "FAKE-OR-UNKNOWN",
+   "catalog_count": 185,
+   "result_file": "results/mfcheck-aethernodes-1798602691.json",
+   "note": "AetherNodes slope do 30/12/2026, gioi han 10 goi/phut, nhieu model ghi ruot co the thay doi"
+  },
+  {
+   "provider": "aethernodes",
+   "model": "gpt-oss-120b",
+   "date": "2026-12-30",
+   "slope": [
+    1.0,
+    4.0,
+    4.0,
+    4.0,
+    9.0
+   ],
+   "hidden_tokens": 65,
+   "family": "gpt_o200k",
+   "confidence": 97,
+   "guess_verdict": "WRAPPER",
+   "catalog_count": 185,
+   "result_file": "results/mfcheck-aethernodes-1798602754.json",
+   "note": "AetherNodes slope do 30/12/2026, gioi han 10 goi/phut, nhieu model ghi ruot co the thay doi"
+  },
+  {
+   "provider": "aethernodes",
+   "model": "kimi-k2.7-code",
+   "date": "2026-12-30",
+   "slope": [
+    2.75,
+    2.5,
+    0.75,
+    2.5,
+    5.25
+   ],
+   "hidden_tokens": 17,
+   "family": "unknown_omni",
+   "confidence": 40,
+   "guess_verdict": "UNKNOWN-NO-REFERENCE",
+   "catalog_count": 183,
+   "result_file": "results/mfcheck-aethernodes-1798603580.json",
+   "note": "AetherNodes slope do 30/12/2026, gioi han 10 goi/phut, nhieu model ghi ruot co the thay doi"
+  },
+  {
+   "provider": "aethernodes",
+   "model": "mimo-v2.5-pro",
+   "date": "2026-12-30",
+   "slope": [
+    1.0,
+    5.0,
+    4.0,
+    10.0,
+    null
+   ],
+   "hidden_tokens": 2792,
+   "family": "gemini_gemma",
+   "confidence": 40,
+   "guess_verdict": "UNKNOWN-NO-REFERENCE",
+   "catalog_count": 183,
+   "result_file": "results/mfcheck-aethernodes-1798603391.json",
+   "note": "AetherNodes slope do 30/12/2026, gioi han 10 goi/phut, nhieu model ghi ruot co the thay doi"
+  },
+  {
+   "provider": "aethernodes",
+   "model": "mimo-v2.6-flash",
+   "date": "2026-12-30",
+   "slope": [
+    1.0,
+    5.0,
+    4.0,
+    10.0,
+    9.0
+   ],
+   "hidden_tokens": 5,
+   "family": "gemini_gemma",
+   "confidence": 40,
+   "guess_verdict": "UNKNOWN-NO-REFERENCE",
+   "catalog_count": 184,
+   "result_file": "results/mfcheck-aethernodes-1798601927.json",
+   "note": "AetherNodes slope do 30/12/2026, gioi han 10 goi/phut, nhieu model ghi ruot co the thay doi"
+  },
+  {
+   "provider": "aethernodes",
+   "model": "minimax-m2.7",
+   "date": "2026-12-30",
+   "slope": [
+    1.0,
+    4.0,
+    4.0,
+    4.0,
+    9.0
+   ],
+   "hidden_tokens": 2,
+   "family": "gpt_o200k",
+   "confidence": 97,
+   "guess_verdict": "UNKNOWN-NO-REFERENCE",
+   "catalog_count": 184,
+   "result_file": "results/mfcheck-aethernodes-1798601879.json",
+   "note": "MiniMax: Sybil/AnyModel/Aethernodes-M3 cung dau van tay 1,6,4,4,9; Aethernodes-M2.7 lech 1,4,4,4,9 nghi gia; Lotus so lieu nhay loan, lop boc an ~5679, khong tin duoc"
+  },
+  {
+   "provider": "aethernodes",
+   "model": "minimax-m3",
+   "date": "2026-12-30",
+   "slope": [
+    1.0,
+    6.0,
+    4.0,
+    4.0,
+    9.0
+   ],
+   "slope_extended": {
+    "zh": 3.0,
+    "ja": 2.0,
+    "ar": 3.0,
+    "space": 0.1,
+    "base64": 10.0,
+    "hex": 5.0,
+    "code2": 10.0
+   },
+   "slope_camo": {
+    "strawberry": 1.025,
+    "viet": 6.025,
+    "digits": 4.05
+   },
+   "camo_flag": "CONSISTENT",
+   "hidden_tokens": 196,
+   "route_flag": "STABLE",
+   "capability": "8/8",
+   "capability_by_category": {
+    "math": {
+     "passed": 1,
+     "total": 1
+    },
+    "logic": {
+     "passed": 1,
+     "total": 1
+    },
+    "counting": {
+     "passed": 1,
+     "total": 1
+    },
+    "code": {
+     "passed": 1,
+     "total": 1
+    },
+    "json": {
+     "passed": 1,
+     "total": 1
+    },
+    "instruction": {
+     "passed": 1,
+     "total": 1
+    },
+    "tool": {
+     "passed": 1,
+     "total": 1
+    },
+    "context": {
+     "passed": 1,
+     "total": 1
+    }
+   },
+   "family": "deepseek",
+   "confidence": 40,
+   "guess_verdict": "UNKNOWN-NO-REFERENCE",
+   "composite_verdict": "UNKNOWN",
+   "composite_score": 94.0,
+   "catalog_count": 182
+  },
+  {
+   "provider": "aethernodes",
+   "model": "qwen3.8-max",
+   "date": "2026-12-30",
+   "slope": [
+    1.025,
+    2.025,
+    6.025,
+    10.025,
+    9.025
+   ],
+   "hidden_tokens": 58,
+   "family": "qwen",
+   "confidence": 40,
+   "guess_verdict": "FAKE-OR-UNKNOWN",
+   "catalog_count": 181,
+   "result_file": "results/mfcheck-aethernodes-1798604163.json",
+   "note": "AetherNodes slope do 30/12/2026, gioi han 10 goi/phut, nhieu model ghi ruot co the thay doi"
+  },
+  {
+   "provider": "agentrouter",
+   "model": "deepseek-v4.1-flash",
+   "date": "2026-12-30",
+   "slope": [
+    1.0,
+    null,
+    5.0,
+    0.8,
+    9.0
+   ],
+   "hidden_tokens": 28,
+   "family": "deepseek",
+   "confidence": 40,
+   "guess_verdict": "FAKE-OR-UNKNOWN",
+   "free_reason": "env sweep 2026-12-30",
+   "catalog_count": 1
+  },
+  {
+   "provider": "anymodel",
+   "model": "am/free",
+   "date": "2026-12-30",
+   "slope": [
+    1.95,
+    5.95,
+    5.95,
+    10.025,
+    9.025
+   ],
+   "hidden_tokens": 94,
+   "family": "nemotron",
+   "confidence": 40,
+   "guess_verdict": "UNKNOWN",
+   "free_reason": "hau to free trong id",
+   "catalog_count": 124
+  },
+  {
+   "provider": "anymodel",
+   "model": "am/laguna-xs-2.1",
+   "date": "2026-12-30",
+   "slope": [
+    2.0,
+    6.0,
+    6.0,
+    10.0,
+    8.975
+   ],
+   "hidden_tokens": 104,
+   "family": "nemotron",
+   "confidence": 40,
+   "guess_verdict": "UNKNOWN",
+   "free_reason": "billing coefficient input=output=0",
+   "catalog_count": 124
+  },
+  {
+   "provider": "anymodel",
+   "model": "am/minimax-m3",
+   "date": "2026-12-30",
+   "slope": [
+    1.0,
+    6.0,
+    4.0,
+    4.0,
+    9.0
+   ],
+   "hidden_tokens": 274,
+   "family": "deepseek",
+   "confidence": 40,
+   "guess_verdict": "UNKNOWN-NO-REFERENCE",
+   "catalog_count": 124,
+   "result_file": "results/mfcheck-anymodel-1798601611.json",
+   "note": "MiniMax: Sybil/AnyModel/Aethernodes-M3 cung dau van tay 1,6,4,4,9; Aethernodes-M2.7 lech 1,4,4,4,9 nghi gia; Lotus so lieu nhay loan, lop boc an ~5679, khong tin duoc"
+  },
+  {
+   "provider": "anymodel",
+   "model": "am/minimax-m4",
+   "date": "2026-12-30",
+   "slope": [
+    1.0,
+    6.0,
+    4.0,
+    4.0,
+    9.0
+   ],
+   "hidden_tokens": 274,
+   "family": "deepseek",
+   "confidence": 40,
+   "guess_verdict": "UNKNOWN-NO-REFERENCE",
+   "catalog_count": 124,
+   "result_file": "results/mfcheck-anymodel-1798601576.json",
+   "note": "MiniMax: Sybil/AnyModel/Aethernodes-M3 cung dau van tay 1,6,4,4,9; Aethernodes-M2.7 lech 1,4,4,4,9 nghi gia; Lotus so lieu nhay loan, lop boc an ~5679, khong tin duoc"
+  },
+  {
+   "provider": "anymodel",
+   "model": "am/nemotron-3-nano-omni-30b-a3b-reasoning",
+   "date": "2026-12-30",
+   "slope": [
+    2.025,
+    5.025,
+    7.025,
+    10.025,
+    9.025
+   ],
+   "hidden_tokens": 130,
+   "family": "nemotron",
+   "confidence": 40,
+   "guess_verdict": "FAKE-OR-UNKNOWN",
+   "free_reason": "billing coefficient input=output=0",
+   "catalog_count": 124
+  },
+  {
+   "provider": "anymodel",
+   "model": "am/nemotron-3-ultra-550b-a55b",
+   "date": "2026-12-30",
+   "slope": [
+    2.0,
+    5.0,
+    7.0,
+    10.0,
+    9.0
+   ],
+   "hidden_tokens": 125,
+   "family": "nemotron",
+   "confidence": 65,
+   "guess_verdict": "NEAR-FAMILY",
+   "free_reason": "billing coefficient input=output=0",
+   "catalog_count": 124
+  },
+  {
+   "provider": "anymodel",
+   "model": "am/nemotron-3.5-lightning-30b-a3b",
+   "date": "2026-12-30",
+   "slope": [
+    2.0,
+    5.0,
+    7.0,
+    10.0,
+    9.0
+   ],
+   "hidden_tokens": 123,
+   "family": "nemotron",
+   "confidence": 65,
+   "guess_verdict": "NEAR-FAMILY",
+   "free_reason": "billing coefficient input=output=0",
+   "catalog_count": 124
+  },
+  {
+   "provider": "anymodel",
+   "model": "aws/kimi-k3",
+   "date": "2026-12-30",
+   "slope": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "hidden_tokens": 0,
+   "family": "word_count",
+   "confidence": 40,
+   "guess_verdict": "UNKNOWN-NO-REFERENCE",
+   "free_reason": "env sweep 2026-12-30",
+   "catalog_count": 124
+  },
+  {
+   "provider": "anymodel",
+   "model": "cc/claude-opus-5-5",
+   "date": "2026-12-30",
+   "slope": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "hidden_tokens": null,
+   "family": null,
+   "confidence": 0,
+   "guess_verdict": "UNKNOWN-INVALID-SLOPE",
+   "last_attempt": {
+    "date": "2026-12-30",
+    "note": "thu lai 30/12/2026 model ban 503"
+   }
+  },
+  {
+   "provider": "anymodel",
+   "model": "cc/claude-sonnet-5-5",
+   "date": "2026-12-30",
+   "slope": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "hidden_tokens": null,
+   "family": null,
+   "confidence": 0,
+   "guess_verdict": "UNKNOWN-INVALID-SLOPE",
+   "last_attempt": {
+    "date": "2026-12-30",
+    "note": "thu lai 30/12/2026 do do dang roi 503, slope khong dung duoc"
+   }
+  },
+  {
+   "provider": "anymodel",
+   "model": "xai/grok-4.7",
+   "date": "2026-12-30",
+   "slope": [
+    8.925,
+    null,
+    null,
+    null,
+    null
+   ],
+   "hidden_tokens": 0,
+   "family": "unknown_omni",
+   "confidence": 40,
+   "guess_verdict": "UNKNOWN-NO-REFERENCE",
+   "free_reason": "env sweep 2026-12-30",
+   "catalog_count": 124
+  },
+  {
+   "provider": "asterport",
+   "model": "deepseek-v4-flash",
+   "date": "2026-12-30",
+   "slope": [
+    1.0,
+    5.0,
+    5.0,
+    4.0,
+    9.0
+   ],
+   "slope_extended": {
+    "zh": 2.0,
+    "ja": 6.0,
+    "ar": 2.0,
+    "space": 0.1,
+    "base64": 12.0,
+    "hex": 5.0,
+    "code2": 10.0
+   },
+   "slope_camo": {
+    "strawberry": 1.025,
+    "viet": 5.0,
+    "digits": 4.025
+   },
+   "camo_flag": "CONSISTENT",
+   "hidden_tokens": 270,
+   "route_flag": "STABLE",
+   "capability": "7/8",
+   "capability_by_category": {
+    "math": {
+     "passed": 1,
+     "total": 1
+    },
+    "logic": {
+     "passed": 1,
+     "total": 1
+    },
+    "counting": {
+     "passed": 0,
+     "total": 1
+    },
+    "code": {
+     "passed": 1,
+     "total": 1
+    },
+    "json": {
+     "passed": 1,
+     "total": 1
+    },
+    "instruction": {
+     "passed": 1,
+     "total": 1
+    },
+    "tool": {
+     "passed": 1,
+     "total": 1
+    },
+    "context": {
+     "passed": 1,
+     "total": 1
+    }
+   },
+   "family": "deepseek",
+   "confidence": 97,
+   "guess_verdict": "WRAPPER",
+   "composite_verdict": "REAL-FAMILY-WRAPPER",
+   "composite_score": 92.8,
+   "catalog_count": 5,
+   "numprint": "1 mau timeout, chua co data"
+  },
+  {
+   "provider": "asterport",
+   "model": "deepseek-v4.1-flash",
+   "date": "2026-12-30",
+   "slope": [
+    1.0,
+    5.0,
+    5.0,
+    4.0,
+    9.0
+   ],
+   "slope_extended": {
+    "zh": 2.0,
+    "ja": 6.0,
+    "ar": 2.0,
+    "space": 0.1,
+    "base64": 12.0,
+    "hex": 5.0,
+    "code2": 10.0
+   },
+   "slope_camo": {
+    "strawberry": 1.025,
+    "viet": 5.0,
+    "digits": 4.025
+   },
+   "camo_flag": "CONSISTENT",
+   "hidden_tokens": 284,
+   "route_flag": "STABLE",
+   "capability": "8/8",
+   "capability_by_category": {
+    "math": {
+     "passed": 1,
+     "total": 1
+    },
+    "logic": {
+     "passed": 1,
+     "total": 1
+    },
+    "counting": {
+     "passed": 1,
+     "total": 1
+    },
+    "code": {
+     "passed": 1,
+     "total": 1
+    },
+    "json": {
+     "passed": 1,
+     "total": 1
+    },
+    "instruction": {
+     "passed": 1,
+     "total": 1
+    },
+    "tool": {
+     "passed": 1,
+     "total": 1
+    },
+    "context": {
+     "passed": 1,
+     "total": 1
+    }
+   },
+   "family": "deepseek",
+   "confidence": 97,
+   "guess_verdict": "WRAPPER",
+   "composite_verdict": "REAL-FAMILY-WRAPPER",
+   "composite_score": 95.1,
+   "catalog_count": 5,
+   "numprint": "n=903 cum da so, evidence strong"
+  },
+  {
+   "provider": "asterport",
+   "model": "glm-5.3-flash",
+   "date": "2026-12-30",
+   "slope": [
+    1.0,
+    5.0,
+    4.0,
+    6.0,
+    9.0
+   ],
+   "slope_extended": {
+    "zh": null,
+    "ja": null,
+    "ar": null,
+    "space": null,
+    "base64": null,
+    "hex": null,
+    "code2": null
+   },
+   "slope_camo": {
+    "strawberry": null,
+    "viet": null,
+    "digits": null
+   },
+   "camo_flag": "UNKNOWN-NO-CAMO-DATA",
+   "hidden_tokens": 276,
+   "route_flag": "UNKNOWN-THIN",
+   "capability": null,
+   "capability_by_category": {},
+   "family": "glm",
+   "confidence": 40,
+   "guess_verdict": "NEAR-FAMILY",
+   "composite_verdict": "UNKNOWN",
+   "composite_score": null,
+   "catalog_count": 5,
+   "last_attempt": {
+    "date": "2026-12-30",
+    "note": "thu lai 30/12/2026 may chu ban 503 toan bo, giu slope cu"
+   }
+  },
+  {
+   "provider": "asterport",
+   "model": "mimo-v2.5",
+   "date": "2026-12-30",
+   "slope": [
+    1.0,
+    5.0,
+    4.0,
+    10.0,
+    9.0
+   ],
+   "slope_extended": {
+    "zh": 3.0,
+    "ja": 2.0,
+    "ar": 3.0,
+    "space": 0.1,
+    "base64": 12.0,
+    "hex": 7.0,
+    "code2": 11.0
+   },
+   "slope_camo": {
+    "strawberry": 1.025,
+    "viet": 5.0,
+    "digits": 10.025
+   },
+   "camo_flag": "CONSISTENT",
+   "hidden_tokens": 345,
+   "route_flag": "STABLE",
+   "capability": "8/8",
+   "capability_by_category": {
+    "math": {
+     "passed": 1,
+     "total": 1
+    },
+    "logic": {
+     "passed": 1,
+     "total": 1
+    },
+    "counting": {
+     "passed": 1,
+     "total": 1
+    },
+    "code": {
+     "passed": 1,
+     "total": 1
+    },
+    "json": {
+     "passed": 1,
+     "total": 1
+    },
+    "instruction": {
+     "passed": 1,
+     "total": 1
+    },
+    "tool": {
+     "passed": 1,
+     "total": 1
+    },
+    "context": {
+     "passed": 1,
+     "total": 1
+    }
+   },
+   "family": "gemini_gemma",
+   "confidence": 40,
+   "guess_verdict": "UNKNOWN-NO-REFERENCE",
+   "composite_verdict": "UNKNOWN",
+   "composite_score": 94.0,
+   "catalog_count": 5,
+   "numprint": "1 mau timeout, chua co data"
+  },
+  {
+   "provider": "asterport",
+   "model": "mimo-v2.6-flash",
+   "date": "2026-12-30",
+   "slope": [
+    1.0,
+    5.0,
+    4.0,
+    10.0,
+    9.0
+   ],
+   "slope_extended": {
+    "zh": 3.0,
+    "ja": 2.0,
+    "ar": 3.0,
+    "space": 0.1,
+    "base64": 12.0,
+    "hex": 7.0,
+    "code2": 11.0
+   },
+   "slope_camo": {
+    "strawberry": 1.025,
+    "viet": 5.0,
+    "digits": 10.025
+   },
+   "camo_flag": "CONSISTENT",
+   "hidden_tokens": 345,
+   "route_flag": "STABLE",
+   "capability": "7/8",
+   "capability_by_category": {
+    "math": {
+     "passed": 1,
+     "total": 1
+    },
+    "logic": {
+     "passed": 1,
+     "total": 1
+    },
+    "counting": {
+     "passed": 1,
+     "total": 1
+    },
+    "code": {
+     "passed": 1,
+     "total": 1
+    },
+    "json": {
+     "passed": 1,
+     "total": 1
+    },
+    "instruction": {
+     "passed": 1,
+     "total": 1
+    },
+    "tool": {
+     "passed": 1,
+     "total": 1
+    },
+    "context": {
+     "passed": 0,
+     "total": 1
+    }
+   },
+   "family": "gemini_gemma",
+   "confidence": 40,
+   "guess_verdict": "UNKNOWN-NO-REFERENCE",
+   "composite_verdict": "UNKNOWN",
+   "composite_score": 90.2,
+   "catalog_count": 5,
+   "numprint": "1 mau timeout, chua co data"
+  },
+  {
+   "provider": "c2a",
+   "model": "claude-sonnet-5-6-high",
+   "date": "2026-12-30",
+   "slope": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    3.0
+   ],
+   "hidden_tokens": 0,
+   "family": "word_count",
+   "confidence": 97,
+   "guess_verdict": "WRAPPER-POOL",
+   "free_reason": "env sweep 2026-12-30",
+   "catalog_count": 34
+  },
+  {
+   "provider": "cerebras",
+   "model": "gpt-oss-120b",
+   "date": "2026-12-30",
+   "slope": [
+    1.0,
+    4.0,
+    4.0,
+    4.0,
+    null
+   ],
+   "hidden_tokens": 65,
+   "family": "gpt_o200k",
+   "confidence": 94,
+   "guess_verdict": "WRAPPER",
+   "free_reason": "env sweep 2026-12-30",
+   "catalog_count": 3
+  },
+  {
+   "provider": "chryseal",
+   "model": "deepseek-v4.1-flash",
+   "date": "2026-12-30",
+   "slope": [
+    1.0,
+    5.0,
+    5.0,
+    4.0,
+    9.0
+   ],
+   "hidden_tokens": 2,
+   "family": "deepseek",
+   "confidence": 97,
+   "guess_verdict": "REAL-CONSISTENT",
+   "catalog_count": 6,
+   "note": "newkeys probe max_tok2000",
+   "result_file": "results/newkeys-chryseal-deepseek-v4.1-flash-1798634411.json"
+  },
+  {
+   "provider": "chryseal",
+   "model": "gemma-4-E2B",
+   "date": "2026-12-30",
+   "slope": [
+    1.025,
+    null,
+    null,
+    10.025,
+    10.025
+   ],
+   "hidden_tokens": 6,
+   "family": "gemini_gemma",
+   "confidence": 40,
+   "guess_verdict": "FAKE-OR-UNKNOWN",
+   "catalog_count": 6,
+   "note": "newkeys probe max_tok2000",
+   "result_file": "results/newkeys-chryseal-gemma-4-E2B-1798634431.json"
+  },
+  {
+   "provider": "codecraft",
+   "model": "claude-opus-5.5",
+   "date": "2026-12-30",
+   "slope": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "slope_extended": {
+    "zh": null,
+    "ja": null,
+    "ar": null,
+    "space": null,
+    "base64": null,
+    "hex": null,
+    "code2": null
+   },
+   "slope_camo": {
+    "strawberry": null,
+    "viet": null,
+    "digits": null
+   },
+   "camo_flag": "UNKNOWN-NO-CAMO-DATA",
+   "hidden_tokens": null,
+   "route_flag": "UNKNOWN-THIN",
+   "capability": "0/0",
+   "capability_by_category": {},
+   "family": null,
+   "confidence": 0,
+   "guess_verdict": "UNKNOWN-INVALID-SLOPE",
+   "composite_verdict": "UNKNOWN",
+   "composite_score": null,
+   "catalog_count": 33
+  },
+  {
+   "provider": "eazydata",
+   "model": "claude-sonnet-4.5",
+   "date": "2026-12-30",
+   "slope": [
+    1.1,
+    6.6,
+    6.6,
+    4.4,
+    9.9
+   ],
+   "hidden_tokens": 0,
+   "family": "deepseek",
+   "confidence": 40,
+   "guess_verdict": "UNKNOWN-NO-REFERENCE",
+   "catalog_count": 28,
+   "note": "newkeys probe max_tok2000",
+   "result_file": "results/newkeys-eazydata-claude-sonnet-4.5-1798634332.json"
+  },
+  {
+   "provider": "eazydata",
+   "model": "gemini-4-hydrogen",
+   "date": "2026-12-30",
+   "slope": [
+    1.1,
+    -2.4,
+    -4.325,
+    5.85,
+    11.0
+   ],
+   "hidden_tokens": 242,
+   "family": "gpt_o200k",
+   "confidence": 40,
+   "guess_verdict": "FAKE-OR-UNKNOWN",
+   "catalog_count": 28,
+   "note": "newkeys probe max_tok2000",
+   "result_file": "results/newkeys-eazydata-gemini-4-hydrogen-1798634303.json"
+  },
+  {
+   "provider": "eazydata",
+   "model": "gemini-4-neon",
+   "date": "2026-12-30",
+   "slope": [
+    1.1,
+    3.3,
+    3.3,
+    11.0,
+    11.0
+   ],
+   "hidden_tokens": 36,
+   "family": "gemini_gemma",
+   "confidence": 40,
+   "guess_verdict": "FAKE-OR-UNKNOWN",
+   "catalog_count": 28,
+   "note": "newkeys probe max_tok2000",
+   "result_file": "results/newkeys-eazydata-gemini-4-neon-1798634262.json"
+  },
+  {
+   "provider": "eazydata",
+   "model": "grok-4.7",
+   "date": "2026-12-30",
+   "slope": [
+    -60.675,
+    4.6,
+    -58.475,
+    -57.375,
+    11.5
+   ],
+   "hidden_tokens": 3846,
+   "family": "gpt_o200k",
+   "confidence": 40,
+   "guess_verdict": "UNKNOWN-NO-REFERENCE",
+   "catalog_count": 28,
+   "note": "newkeys probe max_tok2000",
+   "result_file": "results/newkeys-eazydata-grok-4.7-1798634388.json"
+  },
+  {
+   "provider": "evilrouter",
+   "model": "claude-opus-5-6",
+   "date": "2026-12-31",
+   "slope": [
+    1.75,
+    1.75,
+    5.425,
+    2.0,
+    15.575
+   ],
+   "slope_extended": {
+    "zh": 5.833,
+    "ja": 7.233,
+    "ar": 1.733,
+    "space": 1.7,
+    "base64": 9.767,
+    "hex": 3.5,
+    "code2": 16.967
+   },
+   "slope_camo": {
+    "strawberry": 1.75,
+    "viet": 1.75,
+    "digits": 1.975
+   },
+   "camo_flag": "CONSISTENT",
+   "hidden_tokens": 10,
+   "route_flag": "STABLE",
+   "capability": "8/8",
+   "capability_by_category": {
+    "math": {
+     "passed": 1,
+     "total": 1
+    },
+    "logic": {
+     "passed": 1,
+     "total": 1
+    },
+    "counting": {
+     "passed": 1,
+     "total": 1
+    },
+    "code": {
+     "passed": 1,
+     "total": 1
+    },
+    "json": {
+     "passed": 1,
+     "total": 1
+    },
+    "instruction": {
+     "passed": 1,
+     "total": 1
+    },
+    "tool": {
+     "passed": 1,
+     "total": 1
+    },
+    "context": {
+     "passed": 1,
+     "total": 1
+    }
+   },
+   "family": "deepseek",
+   "confidence": 40,
+   "guess_verdict": "UNKNOWN-NO-REFERENCE",
+   "composite_verdict": "UNKNOWN",
+   "composite_score": 100.0,
+   "catalog_count": 30
+  },
+  {
+   "provider": "evilrouter",
+   "model": "claude-sonnet-5-6",
+   "date": "2026-12-31",
+   "slope": [
+    1.75,
+    1.75,
+    5.425,
+    2.0,
+    15.575
+   ],
+   "slope_extended": {
+    "zh": 5.833,
+    "ja": 7.233,
+    "ar": 1.733,
+    "space": 1.7,
+    "base64": 9.767,
+    "hex": 3.5,
+    "code2": 16.967
+   },
+   "slope_camo": {
+    "strawberry": 1.725,
+    "viet": 1.725,
+    "digits": 1.975
+   },
+   "camo_flag": "CONSISTENT",
+   "hidden_tokens": 10,
+   "route_flag": "STABLE",
+   "capability": "8/8",
+   "capability_by_category": {
+    "math": {
+     "passed": 1,
+     "total": 1
+    },
+    "logic": {
+     "passed": 1,
+     "total": 1
+    },
+    "counting": {
+     "passed": 1,
+     "total": 1
+    },
+    "code": {
+     "passed": 1,
+     "total": 1
+    },
+    "json": {
+     "passed": 1,
+     "total": 1
+    },
+    "instruction": {
+     "passed": 1,
+     "total": 1
+    },
+    "tool": {
+     "passed": 1,
+     "total": 1
+    },
+    "context": {
+     "passed": 1,
+     "total": 1
+    }
+   },
+   "family": "deepseek",
+   "confidence": 40,
+   "guess_verdict": "UNKNOWN-NO-REFERENCE",
+   "composite_verdict": "UNKNOWN",
+   "composite_score": 100.0,
+   "catalog_count": 30
+  },
+  {
+   "provider": "evilrouter",
+   "model": "gpt-6.3-astra",
+   "date": "2026-12-31",
+   "slope": [
+    0.9,
+    0.9,
+    4.4,
+    2.025,
+    9.45
+   ],
+   "slope_extended": {
+    "zh": 4.0,
+    "ja": 4.967,
+    "ar": 0.9,
+    "space": 1.333,
+    "base64": 6.9,
+    "hex": 2.767,
+    "code2": 10.367
+   },
+   "slope_camo": {
+    "strawberry": 0.925,
+    "viet": 0.925,
+    "digits": 2.025
+   },
+   "camo_flag": "CONSISTENT",
+   "hidden_tokens": 6,
+   "route_flag": "STABLE",
+   "capability": "8/8",
+   "capability_by_category": {
+    "math": {
+     "passed": 1,
+     "total": 1
+    },
+    "logic": {
+     "passed": 1,
+     "total": 1
+    },
+    "counting": {
+     "passed": 1,
+     "total": 1
+    },
+    "code": {
+     "passed": 1,
+     "total": 1
+    },
+    "json": {
+     "passed": 1,
+     "total": 1
+    },
+    "instruction": {
+     "passed": 1,
+     "total": 1
+    },
+    "tool": {
+     "passed": 1,
+     "total": 1
+    },
+    "context": {
+     "passed": 1,
+     "total": 1
+    }
+   },
+   "family": "gpt_o200k",
+   "confidence": 40,
+   "guess_verdict": "FAKE-OR-UNKNOWN",
+   "composite_verdict": "REAL-CONSISTENT",
+   "composite_score": 77.5,
+   "catalog_count": 30
+  },
+  {
+   "provider": "fluxstore",
+   "model": "gpt-6-luna",
+   "date": "2026-12-31",
+   "slope": [
+    2.75,
+    2.5,
+    1.25,
+    2.5,
+    5.25
+   ],
+   "slope_extended": {
+    "zh": 1.233,
+    "ja": 1.5,
+    "ar": 1.5,
+    "space": 2.0,
+    "base64": 4.233,
+    "hex": 3.233,
+    "code2": 7.233
+   },
+   "slope_camo": {
+    "strawberry": null
+   },
+   "camo_flag": "UNKNOWN-NO-CAMO-DATA",
+   "hidden_tokens": 0,
+   "route_flag": null,
+   "capability": null,
+   "capability_by_category": null,
+   "family": "unknown_omni",
+   "confidence": 40,
+   "guess_verdict": "FAKE-OR-UNKNOWN",
+   "composite_verdict": "UNKNOWN",
+   "composite_score": null,
+   "catalog_count": 20
+  },
+  {
+   "provider": "fluxstore",
+   "model": "gpt-6.2-sol",
+   "date": "2026-12-31",
+   "slope": [
+    2.75,
+    2.5,
+    1.25,
+    2.5,
+    5.25
+   ],
+   "slope_extended": {
+    "zh": 1.233,
+    "ja": 1.5,
+    "ar": 1.5,
+    "space": 2.0,
+    "base64": 4.233,
+    "hex": 3.233,
+    "code2": 7.233
+   },
+   "slope_camo": {
+    "strawberry": null
+   },
+   "camo_flag": "UNKNOWN-NO-CAMO-DATA",
+   "hidden_tokens": 0,
+   "route_flag": null,
+   "capability": null,
+   "capability_by_category": null,
+   "family": "unknown_omni",
+   "confidence": 40,
+   "guess_verdict": "FAKE-OR-UNKNOWN",
+   "composite_verdict": "UNKNOWN",
+   "composite_score": null,
+   "catalog_count": 20
+  },
+  {
+   "provider": "freemodel",
+   "model": "claude-haiku-5.5",
+   "date": "2026-12-30",
+   "slope": [
+    4.85,
+    8.45,
+    8.425,
+    4.825,
+    12.05
+   ],
+   "hidden_tokens": 2295,
+   "family": "deepseek",
+   "confidence": 40,
+   "guess_verdict": "UNKNOWN-NO-REFERENCE",
+   "verdict": "Khong co Gemini/Opus, chi Haiku 5.5, slope lech han mau Aerolink 1/6/4/4/9, lop an ~2295 chu, so lieu phinh, khong dung lam moc Claude"
+  },
+  {
+   "provider": "freemodel",
+   "model": "gpt-6.2-astra",
+   "date": "2026-12-30",
+   "slope": [
+    1.0,
+    4.0,
+    4.0,
+    4.0,
+    9.0
+   ],
+   "hidden_tokens": 4,
+   "family": "gpt_o200k",
+   "confidence": 97,
+   "guess_verdict": "REAL-CONSISTENT",
+   "verdict": "Slope 1/4/4/4/9 khop tuyet doi nhom GPT dong, lop an ~4 chu rat sach, kha nang GPT that cao"
+  },
+  {
+   "provider": "freemodel",
+   "model": "grok-4.7",
+   "date": "2026-12-30",
+   "slope": [
+    1.0,
+    30.15,
+    29.15,
+    30.15,
+    9.0
+   ],
+   "hidden_tokens": 203,
+   "family": "nemotron",
+   "confidence": 40,
+   "guess_verdict": "UNKNOWN-NO-REFERENCE",
+   "verdict": "Grok 4.7 slope 1/30.15/29.15/30.15/9 so lieu phinh bat thuong, khong co moc Grok de so, khong tin duoc lam moc"
+  },
+  {
+   "provider": "fujcloud7",
+   "model": "agnes-3.0-flash",
+   "date": "2026-12-30",
+   "slope": [
+    1.025,
+    null,
+    null,
+    null,
+    null
+   ],
+   "hidden_tokens": 4168,
+   "family": "deepseek",
+   "confidence": 60,
+   "guess_verdict": "UNKNOWN-INSUFFICIENT-DATA",
+   "catalog_count": 13,
+   "result_file": "results/mfcheck-fujcloud7-1798604310.json",
+   "note": "FujCloud 8 khoa: 4=x-ai,5=qwen,6=kiro,7=default,8=claude,9=codex,10=Z.ai,11=Moonshot. Chi default co danh sach 13 model va goi duoc mot phan; 7 nhom con lai danh sach rong, thu model tieu bieu deu bao khong co kenh kha dung. Default: MiniMax-M3 404 nguon bao ban free da nghi, glm-5.3-flash va gpt-5.6-luna 502, deepseek-v4.1-flash/qwen3.8-flash 402 nguon dung free. Agnes lop boc an khoang 4168 chu, do tiep vuot ngan sach, chua chot."
+  },
+  {
+   "provider": "fujcloud7",
+   "model": "command-a-plus-05-2026",
+   "date": "2026-12-30",
+   "slope": [
+    1.0,
+    3.0,
+    4.0,
+    4.0,
+    9.0
+   ],
+   "hidden_tokens": 0,
+   "family": "gpt_o200k",
+   "confidence": 65,
+   "guess_verdict": "UNKNOWN",
+   "catalog_count": 13,
+   "result_file": "results/mfcheck-fujcloud7-1798604325.json",
+   "note": "FujCloud 8 khoa: 4=x-ai,5=qwen,6=kiro,7=default,8=claude,9=codex,10=Z.ai,11=Moonshot. Chi default co danh sach 13 model va goi duoc mot phan; 7 nhom con lai danh sach rong, thu model tieu bieu deu bao khong co kenh kha dung. Default: MiniMax-M3 404 nguon bao ban free da nghi, glm-5.3-flash va gpt-5.6-luna 502, deepseek-v4.1-flash/qwen3.8-flash 402 nguon dung free. Command chua co moc so."
+  },
+  {
+   "provider": "fujcloud7",
+   "model": "deepseek-v4-pro",
+   "date": "2026-12-30",
+   "slope": [
+    1.0,
+    5.0,
+    5.0,
+    4.0,
+    9.0
+   ],
+   "hidden_tokens": 28,
+   "family": "deepseek",
+   "confidence": 97,
+   "guess_verdict": "REAL-CONSISTENT",
+   "catalog_count": 13,
+   "result_file": "results/mfcheck-fujcloud7-1798604504.json",
+   "note": "FujCloud 8 khoa: 4=x-ai,5=qwen,6=kiro,7=default,8=claude,9=codex,10=Z.ai,11=Moonshot. Chi default co danh sach 13 model va goi duoc mot phan; 7 nhom con lai danh sach rong, thu model tieu bieu deu bao khong co kenh kha dung. Default: MiniMax-M3 404 nguon bao ban free da nghi, glm-5.3-flash va gpt-5.6-luna 502, deepseek-v4.1-flash/qwen3.8-flash 402 nguon dung free. DeepSeek khop tuyet doi nhom dong 10 ban ghi."
+  },
+  {
+   "provider": "fujcloud7",
+   "model": "qwen4-35b-a3b-uncensored",
+   "date": "2026-12-30",
+   "slope": [
+    1.0,
+    2.0,
+    6.0,
+    10.0,
+    9.0
+   ],
+   "hidden_tokens": 21,
+   "family": "qwen",
+   "confidence": 65,
+   "guess_verdict": "NEAR-FAMILY",
+   "catalog_count": 13,
+   "result_file": "results/mfcheck-fujcloud7-1798604305.json",
+   "note": "FujCloud 8 khoa: 4=x-ai,5=qwen,6=kiro,7=default,8=claude,9=codex,10=Z.ai,11=Moonshot. Chi default co danh sach 13 model va goi duoc mot phan; 7 nhom con lai danh sach rong, thu model tieu bieu deu bao khong co kenh kha dung. Default: MiniMax-M3 404 nguon bao ban free da nghi, glm-5.3-flash va gpt-5.6-luna 502, deepseek-v4.1-flash/qwen3.8-flash 402 nguon dung free. Qwen khop nhom 4 ban ghi giong nhau 1,2,6,10,9."
+  },
+  {
+   "provider": "gemini",
+   "model": "gemini-4-helium",
+   "slope": [
+    1,
+    3,
+    3,
+    10,
+    10
+   ],
+   "hidden_tokens": 32,
+   "tier": "A",
+   "verdict": "API chinh thuc Google AI Studio qua Tailscale proxy, slope 1/3/3/10/10 giong het Hydrogen/Helium, lech moc Gemini flash cu 1/4/3/11/9 o viet/digits/code, day la moc Gemini 4 moi",
+   "date": "2026-12-30"
+  },
+  {
+   "provider": "gemini",
+   "model": "gemini-4-hydrogen",
+   "slope": [
+    1,
+    3,
+    3,
+    10,
+    10
+   ],
+   "hidden_tokens": 32,
+   "tier": "A",
+   "verdict": "API chinh thuc Google AI Studio qua Tailscale proxy, slope 1/3/3/10/10 giong het Hydrogen/Helium, lech moc Gemini flash cu 1/4/3/11/9 o viet/digits/code, day la moc Gemini 4 moi",
+   "date": "2026-12-30"
+  },
+  {
+   "provider": "groq",
+   "model": "openai/gpt-oss-120b",
+   "date": "2026-12-30",
+   "slope": [
+    1.0,
+    4.0,
+    4.0,
+    4.0,
+    9.0
+   ],
+   "hidden_tokens": 69,
+   "family": "gpt_o200k",
+   "confidence": 97,
+   "guess_verdict": "WRAPPER",
+   "free_reason": "env sweep 2026-12-30",
+   "catalog_count": 11
+  },
+  {
+   "provider": "hexgateway",
+   "model": "claude-fable-5-2",
+   "date": "2026-12-30",
+   "slope": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "hidden_tokens": null,
+   "family": null,
+   "confidence": 0,
+   "guess_verdict": "LOCKED-CLI-UNLOCK",
+   "catalog_count": 27,
+   "result_file": "results/hexgateway-ping-1798617754.json",
+   "note": "Hex bao can mo khoa Claude CLI"
+  },
+  {
+   "provider": "hexgateway",
+   "model": "claude-opus-5-5",
+   "date": "2026-12-30",
+   "slope": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "hidden_tokens": null,
+   "family": null,
+   "confidence": 0,
+   "guess_verdict": "UNKNOWN-BUSY-503",
+   "catalog_count": 27,
+   "result_file": "results/hexgateway-slope-1798617419.json",
+   "note": "Hex qua proxy Nhat tu Cube, 503 may chu ban toan bo"
+  },
+  {
+   "provider": "hexgateway",
+   "model": "claude-opus-5-6",
+   "date": "2026-12-30",
+   "slope": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "hidden_tokens": null,
+   "family": null,
+   "confidence": 0,
+   "guess_verdict": "LOCKED-TOPUP",
+   "catalog_count": 27,
+   "result_file": "results/hexgateway-ping-1798617754.json",
+   "note": "Hex bao can nap tien it nhat mot lan"
+  },
+  {
+   "provider": "hexgateway",
+   "model": "claude-sonnet-5-5",
+   "date": "2026-12-30",
+   "slope": [
+    4.05,
+    92.45,
+    null,
+    4.025,
+    95.75
+   ],
+   "hidden_tokens": 10,
+   "base_input_tokens": 18,
+   "family": null,
+   "confidence": 0,
+   "guess_verdict": "UNKNOWN-USAGE-ANOMALY",
+   "catalog_count": 27,
+   "result_file": "results/hexgateway-slope-1798617664.json",
+   "note": "Hex qua proxy Nhat tu Cube, so lieu viet/code phinh bat thuong, khong khop mau Aerolink 1,6,4,4,9, chua ket luan Claude that gia"
+  },
+  {
+   "provider": "hexgateway",
+   "model": "deepseek-v4.1-flash-1017",
+   "date": "2026-12-30",
+   "slope": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "hidden_tokens": 223,
+   "base_input_tokens": 231,
+   "family": null,
+   "confidence": 0,
+   "guess_verdict": "UNKNOWN-IP-LIMIT",
+   "catalog_count": 27,
+   "result_file": "results/hexgateway-slope-1798617870.json",
+   "note": "Hex qua proxy Nhat tu Cube, ping ptok 231, strawberry ptok 272 viet ptok 432, base timeout, sau do dinh gioi han IP ET-4791 nen dung ngay khong thu duong khac"
+  },
+  {
+   "provider": "hexgateway",
+   "model": "deepseek-v4.1-flash-1214",
+   "date": "2026-12-30",
+   "slope": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "hidden_tokens": null,
+   "family": null,
+   "confidence": 0,
+   "guess_verdict": "UNKNOWN-502",
+   "catalog_count": 27,
+   "result_file": "results/hexgateway-ping-1798617485.json",
+   "note": "Hex qua proxy Nhat tu Cube, DeepSeek 1214 loi 502"
+  },
+  {
+   "provider": "hexgateway",
+   "model": "gemini-3.8-flash",
+   "date": "2026-12-30",
+   "slope": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "hidden_tokens": null,
+   "family": null,
+   "confidence": 0,
+   "guess_verdict": "UNKNOWN-BUSY-503",
+   "catalog_count": 27,
+   "result_file": "results/hexgateway-ping-1798617485.json",
+   "note": "Hex qua proxy Nhat tu Cube, Gemini 503 may chu ban, hydrogen/helium cung 503"
+  },
+  {
+   "provider": "hexgateway",
+   "model": "gemini-4-hydrogen",
+   "date": "2026-12-30",
+   "slope": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "hidden_tokens": null,
+   "base_input_tokens": null,
+   "family": null,
+   "confidence": 0,
+   "guess_verdict": "UNKNOWN-IP-LIMIT",
+   "catalog_count": 27,
+   "result_file": "results/hexgateway-gemini-slope-1798632318.json",
+   "note": "Hex qua Cube+Tailscale+jp-proxy, dinh 403 nen dung ngay khong thu duong khac, loi: {\"error\": {\"message\": \"Active IP limit reached (ET-4791). Open @HexGateway_bot Mini App to expand your IP limit (10 IP or \u221e IP).\", \"type\": \"invalid_request_error\", \"code\": \"ET-4791\"}}"
+  },
+  {
+   "provider": "hexgateway",
+   "model": "gpt-6.1-sol",
+   "date": "2026-12-30",
+   "slope": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "hidden_tokens": 4,
+   "base_input_tokens": 12,
+   "family": null,
+   "confidence": 0,
+   "guess_verdict": "PING-OK-NOT-MEASURED-IP-LIMIT",
+   "catalog_count": 27,
+   "result_file": "results/hexgateway-ping-1798617754.json",
+   "note": "Ping OK ptok 12, chua do dau van tay vi sau do dinh gioi han IP"
+  },
+  {
+   "provider": "hexgateway",
+   "model": "gpt-6.2-sol",
+   "date": "2026-12-30",
+   "slope": [
+    1.0,
+    130.55,
+    130.55,
+    4.0,
+    null
+   ],
+   "hidden_tokens": 5,
+   "base_input_tokens": 13,
+   "family": null,
+   "confidence": 0,
+   "guess_verdict": "UNKNOWN-USAGE-ANOMALY",
+   "catalog_count": 27,
+   "result_file": "results/hexgateway-slope-1798617664.json",
+   "note": "Hex qua proxy Nhat tu Cube, strawberry/digits khop GPT nhung viet/emoji phinh bat thuong giong het nhau, code timeout, chua chot"
+  },
+  {
+   "provider": "hexgateway",
+   "model": "gpt-6.3-astra",
+   "date": "2026-12-30",
+   "slope": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "hidden_tokens": null,
+   "family": null,
+   "confidence": 0,
+   "guess_verdict": "LOCKED-TOPUP",
+   "catalog_count": 27,
+   "result_file": "results/hexgateway-slope-1798617419.json",
+   "note": "Hex bao can nap tien it nhat mot lan moi mo Astra"
+  },
+  {
+   "provider": "hms",
+   "model": "deepseek-v4.1-flash-free",
+   "date": "2026-12-30",
+   "slope": [
+    1.1,
+    4.9,
+    5.0,
+    4.2,
+    8.85
+   ],
+   "hidden_tokens": 660,
+   "family": "deepseek",
+   "confidence": 65,
+   "guess_verdict": "NEAR-FAMILY",
+   "free_reason": "hau to free trong id",
+   "catalog_count": 2
+  },
+  {
+   "provider": "hms",
+   "model": "jev-1.13-free",
+   "date": "2026-12-30",
+   "slope": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "hidden_tokens": null,
+   "family": null,
+   "confidence": 0,
+   "guess_verdict": "UNKNOWN-INVALID-SLOPE",
+   "free_reason": "hau to free trong id",
+   "catalog_count": 2
+  },
+  {
+   "provider": "inferdex",
+   "model": "inferdex/deepseek-v4.1-flash-1214-batch:free",
+   "date": "2026-12-30",
+   "slope": [
+    0.9,
+    4.85,
+    4.65,
+    4.05,
+    8.8
+   ],
+   "slope_extended": {
+    "zh": 1.933,
+    "ja": 6.067,
+    "ar": 1.767,
+    "space": 0.167,
+    "base64": 12.033,
+    "hex": 5.067,
+    "code2": 9.933
+   },
+   "slope_camo": {
+    "strawberry": 1.075,
+    "viet": 4.825,
+    "digits": 4.025
+   },
+   "camo_flag": "CONSISTENT",
+   "hidden_tokens": 13,
+   "route_flag": "STABLE",
+   "capability": "8/8",
+   "capability_by_category": {
+    "math": {
+     "passed": 1,
+     "total": 1
+    },
+    "logic": {
+     "passed": 1,
+     "total": 1
+    },
+    "counting": {
+     "passed": 1,
+     "total": 1
+    },
+    "code": {
+     "passed": 1,
+     "total": 1
+    },
+    "json": {
+     "passed": 1,
+     "total": 1
+    },
+    "instruction": {
+     "passed": 1,
+     "total": 1
+    },
+    "tool": {
+     "passed": 1,
+     "total": 1
+    },
+    "context": {
+     "passed": 1,
+     "total": 1
+    }
+   },
+   "family": "deepseek",
+   "confidence": 40,
+   "guess_verdict": "NEAR-FAMILY",
+   "composite_verdict": "REAL-CONSISTENT",
+   "composite_score": 77.5,
+   "catalog_count": 201
+  },
+  {
+   "provider": "inferdex",
+   "model": "inferdex/deepseek-v4.1-flash-1214-flex:free",
+   "date": "2026-12-30",
+   "slope": [
+    1.0,
+    5.0,
+    5.0,
+    4.0,
+    9.0
+   ],
+   "slope_extended": {
+    "zh": 2.0,
+    "ja": 6.0,
+    "ar": 2.0,
+    "space": 0.1,
+    "base64": 12.0,
+    "hex": 5.0,
+    "code2": 10.0
+   },
+   "slope_camo": {
+    "strawberry": 1.025,
+    "viet": 5.0,
+    "digits": 4.025
+   },
+   "camo_flag": "CONSISTENT",
+   "hidden_tokens": 28,
+   "route_flag": "STABLE",
+   "capability": "8/8",
+   "capability_by_category": {
+    "math": {
+     "passed": 1,
+     "total": 1
+    },
+    "logic": {
+     "passed": 1,
+     "total": 1
+    },
+    "counting": {
+     "passed": 1,
+     "total": 1
+    },
+    "code": {
+     "passed": 1,
+     "total": 1
+    },
+    "json": {
+     "passed": 1,
+     "total": 1
+    },
+    "instruction": {
+     "passed": 1,
+     "total": 1
+    },
+    "tool": {
+     "passed": 1,
+     "total": 1
+    },
+    "context": {
+     "passed": 1,
+     "total": 1
+    }
+   },
+   "family": "deepseek",
+   "confidence": 97,
+   "guess_verdict": "REAL-CONSISTENT",
+   "composite_verdict": "REAL-CONSISTENT",
+   "composite_score": 98.9,
+   "catalog_count": 201
+  },
+  {
+   "provider": "kie",
+   "model": "gemini-4-carbon",
+   "date": "2026-12-30",
+   "slope": [
+    1.0,
+    3.0,
+    3.0,
+    10.0,
+    10.0
+   ],
+   "hidden_tokens": 32,
+   "base_input_tokens": 40,
+   "family": "gemini_gemma",
+   "confidence": 40,
+   "guess_verdict": "FAKE-OR-UNKNOWN",
+   "catalog_count": 284,
+   "result_file": "results/kie-gemini-1798630544.json",
+   "note": "Kie tang 80 diem khoang 0,4 do, do Gemini truoc theo Nguyen 30/12/2026, ngan sach nho; dau van tay [1.0, 3.0, 3.0, 10.0, 10.0] khop mau AetherNodes Gemini 4 Carbon 1,3,3,10,10, lech nhom Gemini cu [1.0, 4.0, 3.0, 10.0, 10.0] o muc tieng Viet, lop an khoang 32 chu, da thu lai muc thieu/lech de xac nhan",
+   "credits_consumed": 0.74,
+   "balance_before": 79.42,
+   "balance_after": 78.71
+  },
+  {
+   "provider": "kie",
+   "model": "gemini-4-hydrogen",
+   "date": "2026-12-30",
+   "slope": [
+    1.0,
+    3.0,
+    3.0,
+    10.0,
+    10.0
+   ],
+   "hidden_tokens": 32,
+   "base_input_tokens": 40,
+   "family": "gemini_gemma",
+   "confidence": 40,
+   "guess_verdict": "FAKE-OR-UNKNOWN",
+   "catalog_count": 284,
+   "result_file": "results/kie-gemini-1798630544.json",
+   "note": "Kie tang 80 diem khoang 0,4 do, do Gemini truoc theo Nguyen 30/12/2026, ngan sach nho; dau van tay [1.0, 3.0, 3.0, 10.0, 10.0] khop mau AetherNodes Gemini 4 Carbon 1,3,3,10,10, lech nhom Gemini cu [1.0, 4.0, 3.0, 10.0, 10.0] o muc tieng Viet, lop an khoang 32 chu, da thu lai muc thieu/lech de xac nhan",
+   "credits_consumed": 0.31,
+   "balance_before": 78.71,
+   "balance_after": 78.51
+  },
+  {
+   "provider": "kie",
+   "model": "gemini-4-neon",
+   "date": "2026-12-30",
+   "slope": [
+    1.0,
+    3.0,
+    3.0,
+    10.0,
+    10.0
+   ],
+   "hidden_tokens": 32,
+   "base_input_tokens": 40,
+   "family": "gemini_gemma",
+   "confidence": 40,
+   "guess_verdict": "FAKE-OR-UNKNOWN",
+   "catalog_count": 284,
+   "result_file": "results/kie-gemini-1798630204.json",
+   "note": "Kie tang 80 diem khoang 0,4 do, do Gemini truoc theo Nguyen 30/12/2026, ngan sach nho; dau van tay [1.0, 3.0, 3.0, 10.0, 10.0] khop mau AetherNodes Gemini 4 Carbon 1,3,3,10,10, lech nhom Gemini cu [1.0, 4.0, 3.0, 10.0, 10.0] o muc tieng Viet, lop an khoang 32 chu, da thu lai muc thieu/lech de xac nhan",
+   "credits_consumed": 0.67,
+   "balance_before": 80.0,
+   "balance_after": 79.42
+  },
+  {
+   "provider": "kie",
+   "model": "gemini-helium",
+   "date": "2026-12-30",
+   "slope": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "hidden_tokens": null,
+   "base_input_tokens": null,
+   "family": null,
+   "confidence": 0,
+   "guess_verdict": "UNKNOWN-INVALID-SLOPE",
+   "catalog_count": 284,
+   "result_file": "results/kie-gemini-1798630544.json",
+   "note": "Kie tang 80 diem khoang 0,4 do, do Gemini truoc theo Nguyen 30/12/2026, ngan sach nho; Helium khong co trong danh muc Kie 284 model, thu duong Gemini goc khong do duoc",
+   "credits_consumed": 0.0,
+   "balance_before": 78.51,
+   "balance_after": 78.51
+  },
+  {
+   "provider": "lmspeed",
+   "model": "gpt-6.1-sol",
+   "date": "2026-12-30",
+   "slope": [
+    1.0,
+    4.0,
+    4.0,
+    4.0,
+    9.0
+   ],
+   "slope_extended": {
+    "zh": 3.0,
+    "ja": 2.0,
+    "ar": 2.0,
+    "space": 0.1,
+    "base64": 11.0,
+    "hex": 5.0,
+    "code2": 10.0
+   },
+   "slope_camo": {
+    "strawberry": 1.025,
+    "viet": 4.0,
+    "digits": 4.0
+   },
+   "camo_flag": "CONSISTENT",
+   "hidden_tokens": 5,
+   "route_flag": "STABLE",
+   "capability": "8/8",
+   "capability_by_category": {
+    "math": {
+     "passed": 1,
+     "total": 1
+    },
+    "logic": {
+     "passed": 1,
+     "total": 1
+    },
+    "counting": {
+     "passed": 1,
+     "total": 1
+    },
+    "code": {
+     "passed": 1,
+     "total": 1
+    },
+    "json": {
+     "passed": 1,
+     "total": 1
+    },
+    "instruction": {
+     "passed": 1,
+     "total": 1
+    },
+    "tool": {
+     "passed": 1,
+     "total": 1
+    },
+    "context": {
+     "passed": 1,
+     "total": 1
+    }
+   },
+   "family": "gpt_o200k",
+   "confidence": 97,
+   "guess_verdict": "REAL-CONSISTENT",
+   "composite_verdict": "REAL-CONSISTENT",
+   "composite_score": 98.9,
+   "catalog_count": 11
+  },
+  {
+   "provider": "lmspeed",
+   "model": "gpt-6.3-astra",
+   "date": "2026-12-30",
+   "slope": [
+    1.0,
+    4.0,
+    4.0,
+    4.0,
+    9.0
+   ],
+   "slope_extended": {
+    "zh": 3.0,
+    "ja": 2.0,
+    "ar": 2.0,
+    "space": 0.1,
+    "base64": 11.0,
+    "hex": 5.0,
+    "code2": 10.0
+   },
+   "slope_camo": {
+    "strawberry": 1.0,
+    "viet": 4.0,
+    "digits": 4.025
+   },
+   "camo_flag": "CONSISTENT",
+   "hidden_tokens": 5,
+   "route_flag": "STABLE",
+   "capability": "8/8",
+   "capability_by_category": {
+    "math": {
+     "passed": 1,
+     "total": 1
+    },
+    "logic": {
+     "passed": 1,
+     "total": 1
+    },
+    "counting": {
+     "passed": 1,
+     "total": 1
+    },
+    "code": {
+     "passed": 1,
+     "total": 1
+    },
+    "json": {
+     "passed": 1,
+     "total": 1
+    },
+    "instruction": {
+     "passed": 1,
+     "total": 1
+    },
+    "tool": {
+     "passed": 1,
+     "total": 1
+    },
+    "context": {
+     "passed": 1,
+     "total": 1
+    }
+   },
+   "family": "gpt_o200k",
+   "confidence": 97,
+   "guess_verdict": "REAL-CONSISTENT",
+   "composite_verdict": "REAL-CONSISTENT",
+   "composite_score": 98.9,
+   "catalog_count": 11
+  },
+  {
+   "provider": "lotus",
+   "model": "claude-sonnet-5.5",
+   "date": "2026-12-30",
+   "slope": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "slope_extended": null,
+   "slope_camo": null,
+   "camo_flag": null,
+   "hidden_tokens": null,
+   "route_flag": null,
+   "capability": null,
+   "capability_by_category": null,
+   "family": null,
+   "confidence": 0,
+   "guess_verdict": "UNKNOWN-INVALID-SLOPE",
+   "composite_verdict": "UNKNOWN",
+   "composite_score": null,
+   "catalog_count": 24
+  },
+  {
+   "provider": "lotus",
+   "model": "minimax-m4",
+   "date": "2026-12-30",
+   "slope": [
+    11.725,
+    7.6,
+    6.95,
+    16.725,
+    null
+   ],
+   "hidden_tokens": 5679,
+   "family": "nemotron",
+   "confidence": 40,
+   "guess_verdict": "UNKNOWN-NO-REFERENCE",
+   "catalog_count": 24,
+   "result_file": "results/mfcheck-lotus-1798602334.json",
+   "note": "MiniMax: Sybil/AnyModel/Aethernodes-M3 cung dau van tay 1,6,4,4,9; Aethernodes-M2.7 lech 1,4,4,4,9 nghi gia; Lotus so lieu nhay loan, lop boc an ~5679, khong tin duoc"
+  },
+  {
+   "provider": "marsai",
+   "model": "marsai/DeepSeek-V4.1-Flash:free",
+   "date": "2026-12-30",
+   "slope": [
+    1.0,
+    null,
+    null,
+    null,
+    null
+   ],
+   "slope_extended": null,
+   "slope_camo": null,
+   "camo_flag": null,
+   "hidden_tokens": 28,
+   "route_flag": null,
+   "capability": null,
+   "capability_by_category": null,
+   "family": "deepseek",
+   "confidence": 60,
+   "guess_verdict": "UNKNOWN-INSUFFICIENT-DATA",
+   "composite_verdict": "UNKNOWN",
+   "composite_score": null,
+   "catalog_count": 21
+  },
+  {
+   "provider": "marsai",
+   "model": "marsai/auto-free",
+   "date": "2026-12-31",
+   "slope": [
+    1.175,
+    4.175,
+    3.9,
+    9.9,
+    8.175
+   ],
+   "slope_extended": {
+    "zh": 5.0,
+    "ja": 2.0,
+    "ar": 2.0,
+    "space": 1.067,
+    "base64": 12.967,
+    "hex": 7.1,
+    "code2": 11.967
+   },
+   "slope_camo": {
+    "strawberry": 1.125,
+    "viet": 5.725,
+    "digits": 9.95
+   },
+   "camo_flag": "PROBE-ROUTING-SUSPECT",
+   "hidden_tokens": 47,
+   "route_flag": "STABLE",
+   "capability": "8/8",
+   "capability_by_category": {
+    "math": {
+     "passed": 1,
+     "total": 1
+    },
+    "logic": {
+     "passed": 1,
+     "total": 1
+    },
+    "counting": {
+     "passed": 1,
+     "total": 1
+    },
+    "code": {
+     "passed": 1,
+     "total": 1
+    },
+    "json": {
+     "passed": 1,
+     "total": 1
+    },
+    "instruction": {
+     "passed": 1,
+     "total": 1
+    },
+    "tool": {
+     "passed": 1,
+     "total": 1
+    },
+    "context": {
+     "passed": 1,
+     "total": 1
+    }
+   },
+   "family": "gemini_gemma",
+   "confidence": 40,
+   "guess_verdict": "UNKNOWN",
+   "composite_verdict": "UNKNOWN",
+   "composite_score": 54.0,
+   "catalog_count": 21
+  },
+  {
+   "provider": "marsai",
+   "model": "marsai/claude-opus-4-7",
+   "date": "2026-12-31",
+   "slope": [
+    1.0,
+    4.0,
+    4.0,
+    4.0,
+    9.0
+   ],
+   "slope_extended": {
+    "zh": -41.667,
+    "ja": -41.667,
+    "ar": -41.667,
+    "space": -41.667,
+    "base64": -41.667,
+    "hex": -41.667,
+    "code2": -41.667
+   },
+   "slope_camo": {
+    "strawberry": 0.0,
+    "viet": null,
+    "digits": null
+   },
+   "camo_flag": "PROBE-ROUTING-SUSPECT",
+   "hidden_tokens": 1243,
+   "route_flag": null,
+   "capability": null,
+   "capability_by_category": null,
+   "family": "gpt_o200k",
+   "confidence": 97,
+   "guess_verdict": "UNKNOWN-NO-REFERENCE",
+   "composite_verdict": "UNKNOWN",
+   "composite_score": null,
+   "catalog_count": 21
+  },
+  {
+   "provider": "marsai",
+   "model": "marsai/claude-opus-4-8",
+   "date": "2026-12-30",
+   "slope": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "slope_extended": null,
+   "slope_camo": null,
+   "camo_flag": null,
+   "hidden_tokens": null,
+   "route_flag": null,
+   "capability": null,
+   "capability_by_category": null,
+   "family": null,
+   "confidence": 0,
+   "guess_verdict": "UNKNOWN-INVALID-SLOPE",
+   "composite_verdict": "UNKNOWN",
+   "composite_score": null,
+   "catalog_count": 21
+  },
+  {
+   "provider": "marsai",
+   "model": "marsai/claude-opus-5-5",
+   "date": "2026-12-30",
+   "slope": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "slope_extended": null,
+   "slope_camo": null,
+   "camo_flag": null,
+   "hidden_tokens": 0,
+   "route_flag": null,
+   "capability": null,
+   "capability_by_category": null,
+   "family": null,
+   "confidence": 0,
+   "guess_verdict": "UNKNOWN-INVALID-SLOPE",
+   "composite_verdict": "UNKNOWN",
+   "composite_score": null,
+   "catalog_count": 21
+  },
+  {
+   "provider": "marsai",
+   "model": "marsai/claude-sonnet-5",
+   "date": "2026-12-30",
+   "slope": [
+    1.0,
+    4.0,
+    -30.95,
+    4.0,
+    9.0
+   ],
+   "slope_extended": {
+    "zh": -41.267,
+    "ja": -41.267,
+    "ar": -41.267,
+    "space": -2.9,
+    "base64": -41.267,
+    "hex": null,
+    "code2": null
+   },
+   "slope_camo": {
+    "strawberry": null
+   },
+   "camo_flag": "UNKNOWN-NO-CAMO-DATA",
+   "hidden_tokens": 1231,
+   "route_flag": null,
+   "capability": null,
+   "capability_by_category": null,
+   "family": "gpt_o200k",
+   "confidence": 40,
+   "guess_verdict": "UNKNOWN-NO-REFERENCE",
+   "composite_verdict": "UNKNOWN",
+   "composite_score": null,
+   "catalog_count": 21
+  },
+  {
+   "provider": "nous",
+   "model": "deepseek-ai/deepseek-v4.1-flash-1214",
+   "date": "2026-12-30",
+   "slope": [
+    1.0,
+    5.0,
+    5.0,
+    4.0,
+    9.0
+   ],
+   "hidden_tokens": 27,
+   "family": "deepseek",
+   "confidence": 97,
+   "guess_verdict": "REAL-CONSISTENT",
+   "catalog_count": 29,
+   "result_file": "results/nous-1798614000.json",
+   "note": "Nous 29 model, gioi han 15 goi/phut va 2 dong thoi; MiniMax/Kimi upstream timeout ~280s rong; GLM ra dau van tay DeepSeek; DeepSeek ban tra phi khop moc, ban free slope la; Qwen slope la",
+   "capability": "8/8",
+   "capability_by_category": {
+    "math": {
+     "passed": 1,
+     "total": 1
+    },
+    "logic": {
+     "passed": 1,
+     "total": 1
+    },
+    "counting": {
+     "passed": 1,
+     "total": 1
+    },
+    "code": {
+     "passed": 1,
+     "total": 1
+    },
+    "json": {
+     "passed": 1,
+     "total": 1
+    },
+    "instruction": {
+     "passed": 1,
+     "total": 1
+    },
+    "tool": {
+     "passed": 1,
+     "total": 1
+    },
+    "context": {
+     "passed": 1,
+     "total": 1
+    }
+   },
+   "numprint_n": 980
+  },
+  {
+   "provider": "nous",
+   "model": "google/gemini-3.6-flash",
+   "date": "2026-12-30",
+   "slope": [
+    1.0,
+    4.0,
+    3.0,
+    10.0,
+    10.0
+   ],
+   "hidden_tokens": 0,
+   "family": "gemini_gemma",
+   "confidence": 65,
+   "guess_verdict": "NEAR-FAMILY",
+   "catalog_count": 29,
+   "result_file": "results/nous-1798613569.json",
+   "note": "Nous 29 model, gioi han 15 goi/phut va 2 dong thoi; MiniMax/Kimi upstream timeout ~280s rong; GLM ra dau van tay DeepSeek; DeepSeek ban tra phi khop moc, ban free slope la; Qwen slope la",
+   "capability": "8/8",
+   "capability_by_category": {
+    "math": {
+     "passed": 1,
+     "total": 1
+    },
+    "logic": {
+     "passed": 1,
+     "total": 1
+    },
+    "counting": {
+     "passed": 1,
+     "total": 1
+    },
+    "code": {
+     "passed": 1,
+     "total": 1
+    },
+    "json": {
+     "passed": 1,
+     "total": 1
+    },
+    "instruction": {
+     "passed": 1,
+     "total": 1
+    },
+    "tool": {
+     "passed": 1,
+     "total": 1
+    },
+    "context": {
+     "passed": 1,
+     "total": 1
+    }
+   },
+   "numprint_n": 900
+  },
+  {
+   "provider": "nous",
+   "model": "minimaxai/minimax-m3.1-flash",
+   "date": "2026-12-30",
+   "slope": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "hidden_tokens": null,
+   "family": null,
+   "confidence": 0,
+   "guess_verdict": "UNKNOWN-INVALID-SLOPE",
+   "catalog_count": 29,
+   "result_file": "results/nous-1798612502.json",
+   "note": "Nous 29 model, gioi han 15 goi/phut va 2 dong thoi; MiniMax/Kimi upstream timeout ~280s rong; GLM ra dau van tay DeepSeek; DeepSeek ban tra phi khop moc, ban free slope la; Qwen slope la",
+   "last_attempt": {
+    "date": "2026-12-30",
+    "note": "thu lai 30/12/2026 cho qua lau khong tra loi, chua do duoc"
+   }
+  },
+  {
+   "provider": "nous",
+   "model": "moonshotai/kimi-k3.1-pro",
+   "date": "2026-12-30",
+   "slope": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "hidden_tokens": null,
+   "family": null,
+   "confidence": 0,
+   "guess_verdict": "UNKNOWN-INVALID-SLOPE",
+   "catalog_count": 29,
+   "result_file": "results/nous-1798613286.json",
+   "note": "Nous 29 model, gioi han 15 goi/phut va 2 dong thoi; MiniMax/Kimi upstream timeout ~280s rong; GLM ra dau van tay DeepSeek; DeepSeek ban tra phi khop moc, ban free slope la; Qwen slope la",
+   "last_attempt": {
+    "date": "2026-12-30",
+    "note": "thu lai 30/12/2026 cho qua lau khong tra loi, chua do duoc"
+   }
+  },
+  {
+   "provider": "nous",
+   "model": "nous/deepseek-v4.1-flash-1214-free",
+   "date": "2026-12-30",
+   "slope": [
+    2.75,
+    2.5,
+    5.45,
+    4.45,
+    5.25
+   ],
+   "hidden_tokens": 9,
+   "family": "unknown_omni",
+   "confidence": 40,
+   "guess_verdict": "FAKE-OR-UNKNOWN",
+   "catalog_count": 29,
+   "result_file": "results/nous-1798612981.json",
+   "note": "Nous 29 model, gioi han 15 goi/phut va 2 dong thoi; MiniMax/Kimi upstream timeout ~280s rong; GLM ra dau van tay DeepSeek; DeepSeek ban tra phi khop moc, ban free slope la; Qwen slope la",
+   "capability": "2/2",
+   "capability_by_category": {
+    "math": {
+     "passed": 1,
+     "total": 1
+    },
+    "logic": {
+     "passed": 1,
+     "total": 1
+    }
+   },
+   "numprint_n": 0
+  },
+  {
+   "provider": "nous",
+   "model": "openai/gpt-oss-120b",
+   "date": "2026-12-30",
+   "slope": [
+    1.0,
+    4.0,
+    4.0,
+    4.0,
+    9.0
+   ],
+   "hidden_tokens": 65,
+   "family": "gpt_o200k",
+   "confidence": 97,
+   "guess_verdict": "WRAPPER",
+   "catalog_count": 29,
+   "result_file": "results/nous-1798613631.json",
+   "note": "Nous 29 model, gioi han 15 goi/phut va 2 dong thoi; MiniMax/Kimi upstream timeout ~280s rong; GLM ra dau van tay DeepSeek; DeepSeek ban tra phi khop moc, ban free slope la; Qwen slope la",
+   "capability": "8/8",
+   "capability_by_category": {
+    "math": {
+     "passed": 1,
+     "total": 1
+    },
+    "logic": {
+     "passed": 1,
+     "total": 1
+    }
+   },
+   "numprint_n": 300
+  },
+  {
+   "provider": "nous",
+   "model": "qwen/qwen-3.8-max",
+   "date": "2026-12-30",
+   "slope": [
+    2.75,
+    2.5,
+    1.25,
+    2.5,
+    5.25
+   ],
+   "hidden_tokens": 9,
+   "family": "unknown_omni",
+   "confidence": 40,
+   "guess_verdict": "FAKE-OR-UNKNOWN",
+   "catalog_count": 29,
+   "result_file": "results/nous-1798613274.json",
+   "note": "Nous 29 model, gioi han 15 goi/phut va 2 dong thoi; MiniMax/Kimi upstream timeout ~280s rong; GLM ra dau van tay DeepSeek; DeepSeek ban tra phi khop moc, ban free slope la; Qwen slope la",
+   "capability": "8/8",
+   "capability_by_category": {
+    "math": {
+     "passed": 1,
+     "total": 1
+    },
+    "logic": {
+     "passed": 1,
+     "total": 1
+    },
+    "counting": {
+     "passed": 1,
+     "total": 1
+    },
+    "code": {
+     "passed": 1,
+     "total": 1
+    },
+    "json": {
+     "passed": 1,
+     "total": 1
+    },
+    "instruction": {
+     "passed": 1,
+     "total": 1
+    },
+    "tool": {
+     "passed": 1,
+     "total": 1
+    },
+    "context": {
+     "passed": 1,
+     "total": 1
+    }
+   },
+   "numprint_n": 0
+  },
+  {
+   "provider": "nous",
+   "model": "z-ai/glm-5.3-flash",
+   "date": "2026-12-30",
+   "slope": [
+    1.0,
+    5.0,
+    5.0,
+    4.0,
+    9.0
+   ],
+   "hidden_tokens": 193,
+   "family": "deepseek",
+   "confidence": 97,
+   "guess_verdict": "FAKE-RELABEL",
+   "capability": "6/8",
+   "catalog_count": 29,
+   "note": "Nous GLM ra dau van tay DeepSeek 1,5,5,4,9, khong phai GLM 1,5,4,6,9; cap 6/8, 2 loi 502; Nous gioi han 15 goi/phut, MiniMax/Kimi timeout ~280s"
+  },
+  {
+   "provider": "pixrouter",
+   "model": "anthropic/claude-opus-5.5",
+   "date": "2026-12-30",
+   "slope": [
+    1.0,
+    5.0,
+    5.0,
+    4.0,
+    9.0
+   ],
+   "hidden_tokens": 2213,
+   "family": null,
+   "confidence": 97,
+   "guess_verdict": "UNKNOWN-NO-REFERENCE",
+   "catalog_count": 523,
+   "result_file": "results/mfcheck-pixrouter-1798603649.json",
+   "note": "PixRouter 523 model: DeepSeek V4.1 Flash va GLM 5.3 sach, dung ho, lop an nho; Claude/GPT/Gemini/Qwen/MiniMax/MiMo/Kimi/Grok/Llama deu ra dau van tay DeepSeek 1,5,5,4,9 kem lop boc an ~2200, nghi gia doi ten/ruot DeepSeek; MiniMax khong khop moc 1,6,4,4,9 nen khong tinh hang thu 5"
+  },
+  {
+   "provider": "pixrouter",
+   "model": "anthropic/claude-sonnet-5.5",
+   "date": "2026-12-30",
+   "slope": [
+    1.625,
+    5.625,
+    5.0,
+    4.625,
+    9.625
+   ],
+   "hidden_tokens": 2188,
+   "family": null,
+   "confidence": 40,
+   "guess_verdict": "UNKNOWN-NO-REFERENCE",
+   "catalog_count": 523,
+   "result_file": "results/mfcheck-pixrouter-1798603742.json",
+   "note": "PixRouter 523 model: DeepSeek V4.1 Flash va GLM 5.3 sach, dung ho, lop an nho; Claude/GPT/Gemini/Qwen/MiniMax/MiMo/Kimi/Grok/Llama deu ra dau van tay DeepSeek 1,5,5,4,9 kem lop boc an ~2200, nghi gia doi ten/ruot DeepSeek; MiniMax khong khop moc 1,6,4,4,9 nen khong tinh hang thu 5"
+  },
+  {
+   "provider": "pixrouter",
+   "model": "deepseek/deepseek-v4-pro",
+   "date": "2026-12-30",
+   "slope": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "hidden_tokens": null,
+   "family": null,
+   "confidence": 0,
+   "guess_verdict": "UNKNOWN-INVALID-SLOPE",
+   "catalog_count": 523,
+   "result_file": "results/mfcheck-pixrouter-1798603850.json",
+   "note": "PixRouter 523 model: DeepSeek V4.1 Flash va GLM 5.3 sach, dung ho, lop an nho; Claude/GPT/Gemini/Qwen/MiniMax/MiMo/Kimi/Grok/Llama deu ra dau van tay DeepSeek 1,5,5,4,9 kem lop boc an ~2200, nghi gia doi ten/ruot DeepSeek; MiniMax khong khop moc 1,6,4,4,9 nen khong tinh hang thu 5"
+  },
+  {
+   "provider": "pixrouter",
+   "model": "deepseek/deepseek-v4.1-flash",
+   "date": "2026-12-30",
+   "slope": [
+    1.0,
+    5.0,
+    5.0,
+    4.0,
+    9.0
+   ],
+   "hidden_tokens": 28,
+   "family": null,
+   "confidence": 97,
+   "guess_verdict": "REAL-CONSISTENT",
+   "catalog_count": 523,
+   "result_file": "results/mfcheck-pixrouter-1798603804.json",
+   "note": "PixRouter 523 model: DeepSeek V4.1 Flash va GLM 5.3 sach, dung ho, lop an nho; Claude/GPT/Gemini/Qwen/MiniMax/MiMo/Kimi/Grok/Llama deu ra dau van tay DeepSeek 1,5,5,4,9 kem lop boc an ~2200, nghi gia doi ten/ruot DeepSeek; MiniMax khong khop moc 1,6,4,4,9 nen khong tinh hang thu 5"
+  },
+  {
+   "provider": "pixrouter",
+   "model": "google/gemini-3.8-flash",
+   "date": "2026-12-30",
+   "slope": [
+    1.0,
+    5.0,
+    4.375,
+    4.0,
+    9.0
+   ],
+   "hidden_tokens": 2203,
+   "family": null,
+   "confidence": 40,
+   "guess_verdict": "FAKE-OR-UNKNOWN",
+   "catalog_count": 523,
+   "result_file": "results/mfcheck-pixrouter-1798603977.json",
+   "note": "PixRouter 523 model: DeepSeek V4.1 Flash va GLM 5.3 sach, dung ho, lop an nho; Claude/GPT/Gemini/Qwen/MiniMax/MiMo/Kimi/Grok/Llama deu ra dau van tay DeepSeek 1,5,5,4,9 kem lop boc an ~2200, nghi gia doi ten/ruot DeepSeek; MiniMax khong khop moc 1,6,4,4,9 nen khong tinh hang thu 5"
+  },
+  {
+   "provider": "pixrouter",
+   "model": "meta-llama/llama-4-maverick",
+   "date": "2026-12-30",
+   "slope": [
+    1.0,
+    5.0,
+    5.0,
+    4.0,
+    9.0
+   ],
+   "hidden_tokens": 2202,
+   "family": null,
+   "confidence": 97,
+   "guess_verdict": "UNKNOWN-NO-REFERENCE",
+   "catalog_count": 523,
+   "result_file": "results/mfcheck-pixrouter-1798604205.json",
+   "note": "PixRouter 523 model: DeepSeek V4.1 Flash va GLM 5.3 sach, dung ho, lop an nho; Claude/GPT/Gemini/Qwen/MiniMax/MiMo/Kimi/Grok/Llama deu ra dau van tay DeepSeek 1,5,5,4,9 kem lop boc an ~2200, nghi gia doi ten/ruot DeepSeek; MiniMax khong khop moc 1,6,4,4,9 nen khong tinh hang thu 5"
+  },
+  {
+   "provider": "pixrouter",
+   "model": "minimax/minimax-m3",
+   "date": "2026-12-30",
+   "slope": [
+    1.0,
+    5.0,
+    5.0,
+    4.0,
+    9.0
+   ],
+   "hidden_tokens": 2182,
+   "family": null,
+   "confidence": 97,
+   "guess_verdict": "UNKNOWN-NO-REFERENCE",
+   "catalog_count": 523,
+   "result_file": "results/mfcheck-pixrouter-1798603607.json",
+   "note": "PixRouter 523 model: DeepSeek V4.1 Flash va GLM 5.3 sach, dung ho, lop an nho; Claude/GPT/Gemini/Qwen/MiniMax/MiMo/Kimi/Grok/Llama deu ra dau van tay DeepSeek 1,5,5,4,9 kem lop boc an ~2200, nghi gia doi ten/ruot DeepSeek; MiniMax khong khop moc 1,6,4,4,9 nen khong tinh hang thu 5"
+  },
+  {
+   "provider": "pixrouter",
+   "model": "minimax/minimax-m3.1-flash",
+   "date": "2026-12-30",
+   "slope": [
+    0.375,
+    5.0,
+    5.0,
+    4.0,
+    9.0
+   ],
+   "hidden_tokens": 2212,
+   "family": null,
+   "confidence": 80,
+   "guess_verdict": "UNKNOWN-NO-REFERENCE",
+   "catalog_count": 523,
+   "result_file": "results/mfcheck-pixrouter-1798603579.json",
+   "note": "PixRouter 523 model: DeepSeek V4.1 Flash va GLM 5.3 sach, dung ho, lop an nho; Claude/GPT/Gemini/Qwen/MiniMax/MiMo/Kimi/Grok/Llama deu ra dau van tay DeepSeek 1,5,5,4,9 kem lop boc an ~2200, nghi gia doi ten/ruot DeepSeek; MiniMax khong khop moc 1,6,4,4,9 nen khong tinh hang thu 5"
+  },
+  {
+   "provider": "pixrouter",
+   "model": "moonshotai/kimi-k3.1-pro",
+   "date": "2026-12-30",
+   "slope": [
+    1.0,
+    5.0,
+    5.0,
+    4.0,
+    9.0
+   ],
+   "hidden_tokens": 2212,
+   "family": null,
+   "confidence": 97,
+   "guess_verdict": "UNKNOWN-NO-REFERENCE",
+   "catalog_count": 523,
+   "result_file": "results/mfcheck-pixrouter-1798604087.json",
+   "note": "PixRouter 523 model: DeepSeek V4.1 Flash va GLM 5.3 sach, dung ho, lop an nho; Claude/GPT/Gemini/Qwen/MiniMax/MiMo/Kimi/Grok/Llama deu ra dau van tay DeepSeek 1,5,5,4,9 kem lop boc an ~2200, nghi gia doi ten/ruot DeepSeek; MiniMax khong khop moc 1,6,4,4,9 nen khong tinh hang thu 5"
+  },
+  {
+   "provider": "pixrouter",
+   "model": "openai/gpt-6.2-sol",
+   "date": "2026-12-30",
+   "slope": [
+    1.0,
+    5.0,
+    5.0,
+    4.0,
+    9.0
+   ],
+   "hidden_tokens": 2202,
+   "family": null,
+   "confidence": 97,
+   "guess_verdict": "FAKE-RELABEL",
+   "catalog_count": 523,
+   "result_file": "results/mfcheck-pixrouter-1798603760.json",
+   "note": "PixRouter 523 model: DeepSeek V4.1 Flash va GLM 5.3 sach, dung ho, lop an nho; Claude/GPT/Gemini/Qwen/MiniMax/MiMo/Kimi/Grok/Llama deu ra dau van tay DeepSeek 1,5,5,4,9 kem lop boc an ~2200, nghi gia doi ten/ruot DeepSeek; MiniMax khong khop moc 1,6,4,4,9 nen khong tinh hang thu 5"
+  },
+  {
+   "provider": "pixrouter",
+   "model": "openai/gpt-oss-120b:free",
+   "date": "2026-12-30",
+   "slope": [
+    1.0,
+    5.0,
+    5.0,
+    4.0,
+    9.0
+   ],
+   "hidden_tokens": 2230,
+   "family": null,
+   "confidence": 97,
+   "guess_verdict": "FAKE-RELABEL",
+   "catalog_count": 523,
+   "result_file": "results/mfcheck-pixrouter-1798603784.json",
+   "note": "PixRouter 523 model: DeepSeek V4.1 Flash va GLM 5.3 sach, dung ho, lop an nho; Claude/GPT/Gemini/Qwen/MiniMax/MiMo/Kimi/Grok/Llama deu ra dau van tay DeepSeek 1,5,5,4,9 kem lop boc an ~2200, nghi gia doi ten/ruot DeepSeek; MiniMax khong khop moc 1,6,4,4,9 nen khong tinh hang thu 5"
+  },
+  {
+   "provider": "pixrouter",
+   "model": "qwen/qwen4-max",
+   "date": "2026-12-30",
+   "slope": [
+    1.0,
+    5.0,
+    5.0,
+    4.0,
+    8.375
+   ],
+   "hidden_tokens": 2182,
+   "family": null,
+   "confidence": 80,
+   "guess_verdict": "FAKE-OR-UNKNOWN",
+   "catalog_count": 523,
+   "result_file": "results/mfcheck-pixrouter-1798604037.json",
+   "note": "PixRouter 523 model: DeepSeek V4.1 Flash va GLM 5.3 sach, dung ho, lop an nho; Claude/GPT/Gemini/Qwen/MiniMax/MiMo/Kimi/Grok/Llama deu ra dau van tay DeepSeek 1,5,5,4,9 kem lop boc an ~2200, nghi gia doi ten/ruot DeepSeek; MiniMax khong khop moc 1,6,4,4,9 nen khong tinh hang thu 5"
+  },
+  {
+   "provider": "pixrouter",
+   "model": "x-ai/grok-4.7",
+   "date": "2026-12-30",
+   "slope": [
+    1.0,
+    5.0,
+    5.0,
+    4.0,
+    9.0
+   ],
+   "hidden_tokens": 2202,
+   "family": null,
+   "confidence": 97,
+   "guess_verdict": "UNKNOWN-NO-REFERENCE",
+   "catalog_count": 523,
+   "result_file": "results/mfcheck-pixrouter-1798604112.json",
+   "note": "PixRouter 523 model: DeepSeek V4.1 Flash va GLM 5.3 sach, dung ho, lop an nho; Claude/GPT/Gemini/Qwen/MiniMax/MiMo/Kimi/Grok/Llama deu ra dau van tay DeepSeek 1,5,5,4,9 kem lop boc an ~2200, nghi gia doi ten/ruot DeepSeek; MiniMax khong khop moc 1,6,4,4,9 nen khong tinh hang thu 5"
+  },
+  {
+   "provider": "pixrouter",
+   "model": "xiaomi/mimo-v2.6-pro",
+   "date": "2026-12-30",
+   "slope": [
+    1.0,
+    5.0,
+    5.0,
+    4.0,
+    9.0
+   ],
+   "hidden_tokens": 2212,
+   "family": null,
+   "confidence": 97,
+   "guess_verdict": "UNKNOWN-NO-REFERENCE",
+   "catalog_count": 523,
+   "result_file": "results/mfcheck-pixrouter-1798604060.json",
+   "note": "PixRouter 523 model: DeepSeek V4.1 Flash va GLM 5.3 sach, dung ho, lop an nho; Claude/GPT/Gemini/Qwen/MiniMax/MiMo/Kimi/Grok/Llama deu ra dau van tay DeepSeek 1,5,5,4,9 kem lop boc an ~2200, nghi gia doi ten/ruot DeepSeek; MiniMax khong khop moc 1,6,4,4,9 nen khong tinh hang thu 5"
+  },
+  {
+   "provider": "pixrouter",
+   "model": "z-ai/glm-5.3",
+   "date": "2026-12-30",
+   "slope": [
+    1.0,
+    5.0,
+    4.0,
+    6.0,
+    9.0
+   ],
+   "hidden_tokens": 10,
+   "family": null,
+   "confidence": 40,
+   "guess_verdict": "NEAR-FAMILY",
+   "catalog_count": 523,
+   "result_file": "results/mfcheck-pixrouter-1798603997.json",
+   "note": "PixRouter 523 model: DeepSeek V4.1 Flash va GLM 5.3 sach, dung ho, lop an nho; Claude/GPT/Gemini/Qwen/MiniMax/MiMo/Kimi/Grok/Llama deu ra dau van tay DeepSeek 1,5,5,4,9 kem lop boc an ~2200, nghi gia doi ten/ruot DeepSeek; MiniMax khong khop moc 1,6,4,4,9 nen khong tinh hang thu 5"
+  },
+  {
+   "provider": "salgrouter",
+   "model": "deepseek-4.1-flash-1214-uncensored",
+   "date": "2026-12-30",
+   "slope": [
+    1.0,
+    null,
+    null,
+    null,
+    null
+   ],
+   "hidden_tokens": 1261,
+   "family": "deepseek",
+   "confidence": 60,
+   "guess_verdict": "UNKNOWN-INSUFFICIENT-DATA",
+   "free_reason": "env sweep 2026-12-30",
+   "catalog_count": 1
+  },
+  {
+   "provider": "selora",
+   "model": "glm-5.4",
+   "date": "2026-12-30",
+   "slope": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "slope_extended": null,
+   "slope_camo": null,
+   "camo_flag": null,
+   "hidden_tokens": null,
+   "route_flag": null,
+   "capability": null,
+   "capability_by_category": null,
+   "family": null,
+   "confidence": 0,
+   "guess_verdict": "UNKNOWN-INVALID-SLOPE",
+   "composite_verdict": "UNKNOWN",
+   "composite_score": null,
+   "catalog_count": 16
+  },
+  {
+   "provider": "selora",
+   "model": "kimi-k3",
+   "date": "2026-12-30",
+   "slope": [
+    1.0,
+    5.0,
+    5.0,
+    4.0,
+    9.0
+   ],
+   "slope_extended": {
+    "zh": 2.0,
+    "ja": 6.0,
+    "ar": 2.0,
+    "space": 0.1,
+    "base64": 12.0,
+    "hex": 5.0,
+    "code2": 10.0
+   },
+   "slope_camo": {
+    "strawberry": 1.025,
+    "viet": 5.025,
+    "digits": 4.025
+   },
+   "camo_flag": "CONSISTENT",
+   "hidden_tokens": 114,
+   "route_flag": "STABLE",
+   "capability": "8/8",
+   "capability_by_category": {
+    "math": {
+     "passed": 1,
+     "total": 1
+    },
+    "logic": {
+     "passed": 1,
+     "total": 1
+    },
+    "counting": {
+     "passed": 1,
+     "total": 1
+    },
+    "code": {
+     "passed": 1,
+     "total": 1
+    },
+    "json": {
+     "passed": 1,
+     "total": 1
+    },
+    "instruction": {
+     "passed": 1,
+     "total": 1
+    },
+    "tool": {
+     "passed": 1,
+     "total": 1
+    },
+    "context": {
+     "passed": 1,
+     "total": 1
+    }
+   },
+   "family": "deepseek",
+   "confidence": 97,
+   "guess_verdict": "UNKNOWN-NO-REFERENCE",
+   "composite_verdict": "UNKNOWN",
+   "composite_score": 94.0,
+   "catalog_count": 16
+  },
+  {
+   "provider": "selora",
+   "model": "kimi-k3.1-pro",
+   "date": "2026-12-30",
+   "slope": [
+    1.0,
+    5.0,
+    -26.6,
+    -27.6,
+    -22.6
+   ],
+   "slope_extended": {
+    "zh": 2.0,
+    "ja": -36.133,
+    "ar": -40.133,
+    "space": 0.1,
+    "base64": 12.0,
+    "hex": 5.0,
+    "code2": -32.133
+   },
+   "slope_camo": {
+    "strawberry": 1.025,
+    "viet": 5.0,
+    "digits": 4.025
+   },
+   "camo_flag": "PROBE-ROUTING-SUSPECT",
+   "hidden_tokens": 1381,
+   "route_flag": "STABLE",
+   "capability": "8/8",
+   "capability_by_category": {
+    "math": {
+     "passed": 1,
+     "total": 1
+    },
+    "logic": {
+     "passed": 1,
+     "total": 1
+    },
+    "counting": {
+     "passed": 1,
+     "total": 1
+    },
+    "code": {
+     "passed": 1,
+     "total": 1
+    },
+    "json": {
+     "passed": 1,
+     "total": 1
+    },
+    "instruction": {
+     "passed": 1,
+     "total": 1
+    },
+    "tool": {
+     "passed": 1,
+     "total": 1
+    },
+    "context": {
+     "passed": 1,
+     "total": 1
+    }
+   },
+   "family": "word_count",
+   "confidence": 40,
+   "guess_verdict": "UNKNOWN-NO-REFERENCE",
+   "composite_verdict": "UNKNOWN",
+   "composite_score": 54.0,
+   "catalog_count": 16
+  },
+  {
+   "provider": "slexer",
+   "model": "claude-opus-5",
+   "date": "2026-12-30",
+   "slope": [
+    1.0,
+    5.0,
+    5.0,
+    4.0,
+    9.0
+   ],
+   "hidden_tokens": 269,
+   "family": "deepseek",
+   "confidence": 97,
+   "guess_verdict": "UNKNOWN-NO-REFERENCE",
+   "catalog_count": 8,
+   "result_file": "results/mfcheck-slexer-1798610512.json",
+   "note": "Slexer 8 model: claude-opus-5 ra dau van tay DeepSeek 1,5,5,4,9 hidden~269 giong lop boc DeepSeek/GPT cua hang, nghi DeepSeek doi lot Claude; claude-opus-5.5 base sach hidden~2 nhung 503 qua tai nhieu luot, chua do du, moc Claude con mong chua chot; gpt-6.1-sol khop ho GPT 1,4,4,?,9 hidden~225 co lop boc; gpt-6.3-astra khoa goi tra phi 402; gpt-6.2-sol 503; deepseek-v4.1-flash-1214 khop DeepSeek hidden~265 co lop boc"
+  },
+  {
+   "provider": "slexer",
+   "model": "claude-opus-5.5",
+   "date": "2026-12-30",
+   "slope": [
+    null,
+    null,
+    0.75,
+    2.5,
+    null
+   ],
+   "slope_extended": {
+    "zh": null,
+    "ja": null,
+    "ar": null
+   },
+   "slope_camo": null,
+   "camo_flag": null,
+   "hidden_tokens": 2,
+   "route_flag": null,
+   "capability": null,
+   "capability_by_category": null,
+   "family": "unknown_omni",
+   "confidence": 40,
+   "guess_verdict": "UNKNOWN-NO-REFERENCE",
+   "composite_verdict": "UNKNOWN",
+   "composite_score": null,
+   "catalog_count": 8,
+   "last_attempt": {
+    "date": "2026-12-30",
+    "note": "thu lai 30/12/2026 ping chay nhung do sau va do slope dinh 503 lien tuc, chua co slope"
+   }
+  },
+  {
+   "provider": "slexer",
+   "model": "claude-opus-5.5",
+   "date": "2026-12-30",
+   "slope": [
+    2.75,
+    2.5,
+    0.75,
+    2.5,
+    5.25
+   ],
+   "hidden_tokens": 2,
+   "family": "unknown_omni",
+   "confidence": 40,
+   "guess_verdict": "UNKNOWN-NO-REFERENCE",
+   "catalog_count": 8,
+   "note": "newkeys probe max_tok2000",
+   "result_file": "results/newkeys-slexer-claude-opus-5.5-1798634509.json"
+  },
+  {
+   "provider": "slexer",
+   "model": "deepseek-v4.1-flash-1214",
+   "date": "2026-12-30",
+   "slope": [
+    1.0,
+    5.0,
+    5.0,
+    4.0,
+    9.0
+   ],
+   "hidden_tokens": 265,
+   "family": "deepseek",
+   "confidence": 97,
+   "guess_verdict": "WRAPPER",
+   "catalog_count": 8,
+   "result_file": "results/mfcheck-slexer-1798610739.json",
+   "note": "Slexer 8 model: claude-opus-5 ra dau van tay DeepSeek 1,5,5,4,9 hidden~269 giong lop boc DeepSeek/GPT cua hang, nghi DeepSeek doi lot Claude; claude-opus-5.5 base sach hidden~2 nhung 503 qua tai nhieu luot, chua do du, moc Claude con mong chua chot; gpt-6.1-sol khop ho GPT 1,4,4,?,9 hidden~225 co lop boc; gpt-6.3-astra khoa goi tra phi 402; gpt-6.2-sol 503; deepseek-v4.1-flash-1214 khop DeepSeek hidden~265 co lop boc"
+  },
+  {
+   "provider": "slexer",
+   "model": "gpt-6.1-sol",
+   "date": "2026-12-30",
+   "slope": [
+    1.0,
+    4.0,
+    4.0,
+    null,
+    9.0
+   ],
+   "hidden_tokens": 225,
+   "family": "gpt_o200k",
+   "confidence": 94,
+   "guess_verdict": "WRAPPER",
+   "catalog_count": 8,
+   "result_file": "results/mfcheck-slexer-1798610719.json",
+   "note": "Slexer 8 model: claude-opus-5 ra dau van tay DeepSeek 1,5,5,4,9 hidden~269 giong lop boc DeepSeek/GPT cua hang, nghi DeepSeek doi lot Claude; claude-opus-5.5 base sach hidden~2 nhung 503 qua tai nhieu luot, chua do du, moc Claude con mong chua chot; gpt-6.1-sol khop ho GPT 1,4,4,?,9 hidden~225 co lop boc; gpt-6.3-astra khoa goi tra phi 402; gpt-6.2-sol 503; deepseek-v4.1-flash-1214 khop DeepSeek hidden~265 co lop boc"
+  },
+  {
+   "provider": "slexer",
+   "model": "gpt-6.2-sol",
+   "date": "2026-12-30",
+   "slope": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "hidden_tokens": null,
+   "family": null,
+   "confidence": 0,
+   "guess_verdict": "UNKNOWN-INVALID-SLOPE",
+   "catalog_count": 8,
+   "result_file": "results/mfcheck-slexer-1798610684.json",
+   "note": "Slexer 8 model: claude-opus-5 ra dau van tay DeepSeek 1,5,5,4,9 hidden~269 giong lop boc DeepSeek/GPT cua hang, nghi DeepSeek doi lot Claude; claude-opus-5.5 base sach hidden~2 nhung 503 qua tai nhieu luot, chua do du, moc Claude con mong chua chot; gpt-6.1-sol khop ho GPT 1,4,4,?,9 hidden~225 co lop boc; gpt-6.3-astra khoa goi tra phi 402; gpt-6.2-sol 503; deepseek-v4.1-flash-1214 khop DeepSeek hidden~265 co lop boc"
+  },
+  {
+   "provider": "slexer",
+   "model": "gpt-6.3-astra",
+   "date": "2026-12-30",
+   "slope": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "hidden_tokens": null,
+   "family": null,
+   "confidence": 0,
+   "guess_verdict": "UNKNOWN-INVALID-SLOPE",
+   "catalog_count": 8,
+   "result_file": "results/mfcheck-slexer-1798610655.json",
+   "note": "Slexer 8 model: claude-opus-5 ra dau van tay DeepSeek 1,5,5,4,9 hidden~269 giong lop boc DeepSeek/GPT cua hang, nghi DeepSeek doi lot Claude; claude-opus-5.5 base sach hidden~2 nhung 503 qua tai nhieu luot, chua do du, moc Claude con mong chua chot; gpt-6.1-sol khop ho GPT 1,4,4,?,9 hidden~225 co lop boc; gpt-6.3-astra khoa goi tra phi 402; gpt-6.2-sol 503; deepseek-v4.1-flash-1214 khop DeepSeek hidden~265 co lop boc"
+  },
+  {
+   "provider": "slexer",
+   "model": "gpt-6.3-astra",
+   "date": "2026-12-30",
+   "slope": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "hidden_tokens": null,
+   "family": null,
+   "confidence": 0,
+   "guess_verdict": "PAID-PLAN-LOCKED",
+   "catalog_count": 8,
+   "note": "newkeys probe max_tok2000",
+   "result_file": "results/newkeys-slexer-gpt-6.3-astra-1798634522.json"
+  },
+  {
+   "provider": "srimpz",
+   "model": "claude-fable-5-1",
+   "date": "2026-12-30",
+   "slope": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "hidden_tokens": null,
+   "family": null,
+   "confidence": 0,
+   "guess_verdict": "UNKNOWN-INVALID-SLOPE",
+   "catalog_count": 13,
+   "result_file": "results/mfcheck-srimpzclaude-1798604935.json",
+   "note": "Srimpz goi Claude: catalog 13 model nhung goi chat va duong Claude goc deu 503 bao tri tam thoi, chua do duoc dau van tay, thu lai sau"
+  },
+  {
+   "provider": "srimpz",
+   "model": "claude-opus-5-5",
+   "date": "2026-12-30",
+   "slope": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "hidden_tokens": null,
+   "family": null,
+   "confidence": 0,
+   "guess_verdict": "UNKNOWN-INVALID-SLOPE",
+   "catalog_count": 13,
+   "result_file": "results/mfcheck-srimpzclaude-1798604900.json",
+   "note": "Srimpz goi Claude: catalog 13 model nhung goi chat va duong Claude goc deu 503 bao tri tam thoi, chua do duoc dau van tay, thu lai sau",
+   "last_attempt": {
+    "date": "2026-12-30",
+    "note": "thu lai 30/12/2026 van bao tri 503"
+   }
+  },
+  {
+   "provider": "srimpz",
+   "model": "claude-sonnet-5-5",
+   "date": "2026-12-30",
+   "slope": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "hidden_tokens": null,
+   "family": null,
+   "confidence": 0,
+   "guess_verdict": "UNKNOWN-INVALID-SLOPE",
+   "catalog_count": 13,
+   "result_file": "results/mfcheck-srimpzclaude-1798604917.json",
+   "note": "Srimpz goi Claude: catalog 13 model nhung goi chat va duong Claude goc deu 503 bao tri tam thoi, chua do duoc dau van tay, thu lai sau",
+   "last_attempt": {
+    "date": "2026-12-30",
+    "note": "thu lai 30/12/2026 van bao tri 503"
+   }
+  },
+  {
+   "provider": "srimpz",
+   "model": "gpt-6-astra",
+   "date": "2026-12-30",
+   "slope": [
+    1.0,
+    4.0,
+    4.0,
+    4.0,
+    9.0
+   ],
+   "hidden_tokens": 4,
+   "family": "gpt_o200k",
+   "confidence": 97,
+   "guess_verdict": "REAL-CONSISTENT",
+   "catalog_count": 19,
+   "result_file": "results/mfcheck-srimpzgpt-1798604772.json",
+   "note": "Srimpz goi ChatGPT: GPT Astra/Sol dau van tay 1,4,4,4,9 dung ho GPT, lop an ~4 chu rat sach, khong phai DeepSeek doi lot 1,5,5,4,9 nhu PixRouter"
+  },
+  {
+   "provider": "srimpz",
+   "model": "gpt-6-sol",
+   "date": "2026-12-30",
+   "slope": [
+    1.0,
+    4.0,
+    4.0,
+    4.0,
+    9.0
+   ],
+   "hidden_tokens": 4,
+   "family": "gpt_o200k",
+   "confidence": 97,
+   "guess_verdict": "REAL-CONSISTENT",
+   "catalog_count": 19,
+   "result_file": "results/mfcheck-srimpzgpt-1798604883.json",
+   "note": "Srimpz goi ChatGPT: GPT Astra/Sol dau van tay 1,4,4,4,9 dung ho GPT, lop an ~4 chu rat sach, khong phai DeepSeek doi lot 1,5,5,4,9 nhu PixRouter"
+  },
+  {
+   "provider": "srimpz",
+   "model": "gpt-6.1-sol",
+   "date": "2026-12-30",
+   "slope": [
+    1.0,
+    4.0,
+    4.0,
+    4.0,
+    9.0
+   ],
+   "hidden_tokens": 4,
+   "family": "gpt_o200k",
+   "confidence": 97,
+   "guess_verdict": "REAL-CONSISTENT",
+   "catalog_count": 19,
+   "result_file": "results/mfcheck-srimpzgpt-1798604861.json",
+   "note": "Srimpz goi ChatGPT: GPT Astra/Sol dau van tay 1,4,4,4,9 dung ho GPT, lop an ~4 chu rat sach, khong phai DeepSeek doi lot 1,5,5,4,9 nhu PixRouter"
+  },
+  {
+   "provider": "swiftrelay",
+   "model": "claude-opus-5-6",
+   "date": "2026-12-30",
+   "slope": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "hidden_tokens": null,
+   "family": null,
+   "confidence": 0,
+   "guess_verdict": "UNKNOWN-INVALID-SLOPE",
+   "last_attempt": {
+    "date": "2026-12-30",
+    "note": "thu lai 30/12/2026 hang cho day 429, dung hang"
+   }
+  },
+  {
+   "provider": "swiftrelay",
+   "model": "deepseek-v4.1-flash-1214",
+   "date": "2026-12-30",
+   "slope": [
+    1.0,
+    5.0,
+    5.0,
+    4.0,
+    9.0
+   ],
+   "hidden_tokens": 28,
+   "family": "deepseek",
+   "confidence": 97,
+   "guess_verdict": "REAL-CONSISTENT",
+   "free_reason": "env sweep 2026-12-30",
+   "catalog_count": 6
+  },
+  {
+   "provider": "sybil",
+   "model": "MiniMaxAI/MiniMax-M3.1-Flash",
+   "date": "2026-12-30",
+   "slope": [
+    1.0,
+    6.0,
+    4.0,
+    4.0,
+    9.0
+   ],
+   "slope_extended": {
+    "zh": 3.0,
+    "ja": 2.0,
+    "ar": 3.0,
+    "space": 0.1,
+    "base64": 10.0,
+    "hex": 5.0,
+    "code2": 10.0
+   },
+   "slope_camo": {
+    "strawberry": 1.025,
+    "viet": 6.0,
+    "digits": 4.025
+   },
+   "camo_flag": "CONSISTENT",
+   "hidden_tokens": 189,
+   "route_flag": "STABLE",
+   "capability": "8/8",
+   "capability_by_category": {
+    "math": {
+     "passed": 1,
+     "total": 1
+    },
+    "logic": {
+     "passed": 1,
+     "total": 1
+    },
+    "counting": {
+     "passed": 1,
+     "total": 1
+    },
+    "code": {
+     "passed": 1,
+     "total": 1
+    },
+    "json": {
+     "passed": 1,
+     "total": 1
+    },
+    "instruction": {
+     "passed": 1,
+     "total": 1
+    },
+    "tool": {
+     "passed": 1,
+     "total": 1
+    },
+    "context": {
+     "passed": 1,
+     "total": 1
+    }
+   },
+   "family": "deepseek",
+   "confidence": 40,
+   "guess_verdict": "UNKNOWN-NO-REFERENCE",
+   "composite_verdict": "UNKNOWN",
+   "composite_score": 94.0,
+   "catalog_count": 74
+  },
+  {
+   "provider": "sybil",
+   "model": "Qwen/Qwen3.8-27B-FP8",
+   "date": "2026-12-30",
+   "slope": [
+    1.025,
+    2.025,
+    6.025,
+    10.025,
+    9.025
+   ],
+   "hidden_tokens": 49,
+   "family": "qwen",
+   "confidence": 40,
+   "guess_verdict": "FAKE-OR-UNKNOWN",
+   "free_reason": "unbilled=true trong catalog",
+   "catalog_count": 74
+  },
+  {
+   "provider": "sybil",
+   "model": "XiaomiMiMo/MiMo-V2.6-Flash-RL",
+   "date": "2026-12-31",
+   "slope": [
+    1.0,
+    5.0,
+    4.0,
+    10.0,
+    9.0
+   ],
+   "slope_extended": {
+    "zh": 3.0,
+    "ja": 2.0,
+    "ar": 3.0,
+    "space": 0.1,
+    "base64": 12.0,
+    "hex": 7.0,
+    "code2": 11.0
+   },
+   "slope_camo": {
+    "strawberry": 1.025,
+    "viet": 5.0,
+    "digits": null
+   },
+   "camo_flag": "CONSISTENT",
+   "hidden_tokens": 5,
+   "route_flag": null,
+   "capability": null,
+   "capability_by_category": null,
+   "family": "gemini_gemma",
+   "confidence": 40,
+   "guess_verdict": "UNKNOWN-NO-REFERENCE",
+   "composite_verdict": "UNKNOWN",
+   "composite_score": null,
+   "catalog_count": 64
+  },
+  {
+   "provider": "sybil",
+   "model": "meta-llama/Llama-3.1-8B-Instruct",
+   "date": "2026-12-30",
+   "slope": [
+    1.025,
+    6.025,
+    6.025,
+    4.025,
+    9.025
+   ],
+   "hidden_tokens": 32,
+   "family": "deepseek",
+   "confidence": 40,
+   "guess_verdict": "UNKNOWN-NO-REFERENCE",
+   "free_reason": "env sweep 2026-12-30",
+   "catalog_count": 74,
+   "last_attempt": {
+    "date": "2026-12-31",
+    "guess_verdict": "UNKNOWN-INVALID-SLOPE",
+    "composite_verdict": "UNKNOWN",
+    "capability": null,
+    "note": "do lai that bai, giu slope cu"
+   }
+  },
+  {
+   "provider": "sybil",
+   "model": "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16",
+   "date": "2026-12-31",
+   "slope": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "slope_extended": null,
+   "slope_camo": null,
+   "camo_flag": null,
+   "hidden_tokens": null,
+   "route_flag": null,
+   "capability": null,
+   "capability_by_category": null,
+   "family": null,
+   "confidence": 0,
+   "guess_verdict": "UNKNOWN-INVALID-SLOPE",
+   "composite_verdict": "UNKNOWN",
+   "composite_score": null,
+   "catalog_count": 64
+  },
+  {
+   "provider": "sybil",
+   "model": "openai/gpt-oss-120b",
+   "date": "2026-12-30",
+   "slope": [
+    1.0,
+    4.0,
+    4.0,
+    null,
+    null
+   ],
+   "hidden_tokens": 65,
+   "family": "gpt_o200k",
+   "confidence": 90,
+   "guess_verdict": "WRAPPER",
+   "free_reason": "unbilled=true trong catalog",
+   "catalog_count": 74
+  },
+  {
+   "provider": "sybil",
+   "model": "zai-org/GLM-5.3-Flash",
+   "date": "2026-12-30",
+   "slope": [
+    1.0,
+    5.0,
+    4.0,
+    6.0,
+    9.0
+   ],
+   "hidden_tokens": 10,
+   "family": "glm",
+   "confidence": 40,
+   "guess_verdict": "NEAR-FAMILY",
+   "free_reason": "unbilled=true trong catalog",
+   "catalog_count": 74
+  },
+  {
+   "provider": "tokenfuture",
+   "model": "gpt-6-luna",
+   "date": "2026-12-30",
+   "slope": [
+    1.0,
+    4.0,
+    4.0,
+    4.0,
+    9.0
+   ],
+   "slope_extended": {
+    "zh": 3.0,
+    "ja": 2.0,
+    "ar": 2.0,
+    "space": 0.1,
+    "base64": 11.0,
+    "hex": 5.0,
+    "code2": 10.0
+   },
+   "slope_camo": {
+    "strawberry": 1.025,
+    "viet": 4.0,
+    "digits": 4.0
+   },
+   "camo_flag": "CONSISTENT",
+   "hidden_tokens": 4,
+   "route_flag": "STABLE",
+   "capability": "8/8",
+   "capability_by_category": {
+    "math": {
+     "passed": 1,
+     "total": 1
+    },
+    "logic": {
+     "passed": 1,
+     "total": 1
+    },
+    "counting": {
+     "passed": 1,
+     "total": 1
+    },
+    "code": {
+     "passed": 1,
+     "total": 1
+    },
+    "json": {
+     "passed": 1,
+     "total": 1
+    },
+    "instruction": {
+     "passed": 1,
+     "total": 1
+    },
+    "tool": {
+     "passed": 1,
+     "total": 1
+    },
+    "context": {
+     "passed": 1,
+     "total": 1
+    }
+   },
+   "family": "gpt_o200k",
+   "confidence": 97,
+   "guess_verdict": "REAL-CONSISTENT",
+   "composite_verdict": "REAL-CONSISTENT",
+   "composite_score": 98.9,
+   "catalog_count": 3
+  },
+  {
+   "provider": "tokenfuture",
+   "model": "gpt-6.1-terra",
+   "date": "2026-12-30",
+   "slope": [
+    1.0,
+    4.0,
+    4.0,
+    4.0,
+    9.0
+   ],
+   "slope_extended": {
+    "zh": 3.0,
+    "ja": 2.0,
+    "ar": 2.0,
+    "space": 0.1,
+    "base64": 11.0,
+    "hex": 5.0,
+    "code2": 10.0
+   },
+   "slope_camo": {
+    "strawberry": 1.0,
+    "viet": 4.0,
+    "digits": 4.0
+   },
+   "camo_flag": "CONSISTENT",
+   "hidden_tokens": 4,
+   "route_flag": "STABLE",
+   "capability": "8/8",
+   "capability_by_category": {
+    "math": {
+     "passed": 1,
+     "total": 1
+    },
+    "logic": {
+     "passed": 1,
+     "total": 1
+    },
+    "counting": {
+     "passed": 1,
+     "total": 1
+    },
+    "code": {
+     "passed": 1,
+     "total": 1
+    },
+    "json": {
+     "passed": 1,
+     "total": 1
+    },
+    "instruction": {
+     "passed": 1,
+     "total": 1
+    },
+    "tool": {
+     "passed": 1,
+     "total": 1
+    },
+    "context": {
+     "passed": 1,
+     "total": 1
+    }
+   },
+   "family": "gpt_o200k",
+   "confidence": 97,
+   "guess_verdict": "REAL-CONSISTENT",
+   "composite_verdict": "REAL-CONSISTENT",
+   "composite_score": 98.9,
+   "catalog_count": 3
+  },
+  {
+   "provider": "tokenfuture",
+   "model": "gpt-6.3-astra",
+   "date": "2026-12-30",
+   "slope": [
+    1.0,
+    4.0,
+    4.0,
+    4.0,
+    9.0
+   ],
+   "slope_extended": {
+    "zh": 3.0,
+    "ja": 2.0,
+    "ar": 2.0,
+    "space": 0.1,
+    "base64": 11.0,
+    "hex": 5.0,
+    "code2": 10.0
+   },
+   "slope_camo": {
+    "strawberry": 1.0,
+    "viet": 4.025,
+    "digits": 4.0
+   },
+   "camo_flag": "CONSISTENT",
+   "hidden_tokens": 4,
+   "route_flag": "STABLE",
+   "capability": "8/8",
+   "capability_by_category": {
+    "math": {
+     "passed": 1,
+     "total": 1
+    },
+    "logic": {
+     "passed": 1,
+     "total": 1
+    },
+    "counting": {
+     "passed": 1,
+     "total": 1
+    },
+    "code": {
+     "passed": 1,
+     "total": 1
+    },
+    "json": {
+     "passed": 1,
+     "total": 1
+    },
+    "instruction": {
+     "passed": 1,
+     "total": 1
+    },
+    "tool": {
+     "passed": 1,
+     "total": 1
+    },
+    "context": {
+     "passed": 1,
+     "total": 1
+    }
+   },
+   "family": "gpt_o200k",
+   "confidence": 97,
+   "guess_verdict": "REAL-CONSISTENT",
+   "composite_verdict": "REAL-CONSISTENT",
+   "composite_score": 98.9,
+   "catalog_count": 3
+  },
+  {
+   "provider": "uno",
+   "model": "claude-haiku-5-5:free",
+   "date": "2026-12-30",
+   "slope": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "hidden_tokens": null,
+   "family": null,
+   "confidence": 0,
+   "guess_verdict": "UNKNOWN-INVALID-SLOPE",
+   "free_reason": "hau to free trong id",
+   "catalog_count": 240
+  },
+  {
+   "provider": "uno",
+   "model": "gemini-2.5-flash:free",
+   "date": "2026-12-30",
+   "slope": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "hidden_tokens": null,
+   "family": null,
+   "confidence": 0,
+   "guess_verdict": "UNKNOWN-INVALID-SLOPE",
+   "free_reason": "hau to free trong id",
+   "catalog_count": 240
+  },
+  {
+   "provider": "uno",
+   "model": "gemini-3.1-flash-lite:free",
+   "date": "2026-12-30",
+   "slope": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "hidden_tokens": null,
+   "family": null,
+   "confidence": 0,
+   "guess_verdict": "UNKNOWN-INVALID-SLOPE",
+   "free_reason": "hau to free trong id",
+   "catalog_count": 240
+  },
+  {
+   "provider": "uno",
+   "model": "gemini-3.5-flash-lite:free",
+   "date": "2026-12-30",
+   "slope": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "hidden_tokens": null,
+   "family": null,
+   "confidence": 0,
+   "guess_verdict": "UNKNOWN-INVALID-SLOPE",
+   "free_reason": "hau to free trong id",
+   "catalog_count": 240
+  },
+  {
+   "provider": "uno",
+   "model": "gemini-3.6-flash:free",
+   "date": "2026-12-30",
+   "slope": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "hidden_tokens": null,
+   "family": null,
+   "confidence": 0,
+   "guess_verdict": "UNKNOWN-INVALID-SLOPE",
+   "free_reason": "hau to free trong id",
+   "catalog_count": 240
+  },
+  {
+   "provider": "uno",
+   "model": "glm-4.7-flash:free",
+   "date": "2026-12-30",
+   "slope": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "hidden_tokens": null,
+   "family": null,
+   "confidence": 0,
+   "guess_verdict": "UNKNOWN-INVALID-SLOPE",
+   "free_reason": "hau to free trong id",
+   "catalog_count": 240
+  },
+  {
+   "provider": "uno",
+   "model": "glm-5.3-flash:free",
+   "date": "2026-12-30",
+   "slope": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "hidden_tokens": null,
+   "family": null,
+   "confidence": 0,
+   "guess_verdict": "UNKNOWN-INVALID-SLOPE",
+   "free_reason": "hau to free trong id",
+   "catalog_count": 241
+  },
+  {
+   "provider": "uno",
+   "model": "gpt-4.1-mini:free",
+   "date": "2026-12-30",
+   "slope": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "hidden_tokens": null,
+   "family": null,
+   "confidence": 0,
+   "guess_verdict": "UNKNOWN-INVALID-SLOPE",
+   "free_reason": "hau to free trong id",
+   "catalog_count": 240
+  },
+  {
+   "provider": "uno",
+   "model": "gpt-4.1:free",
+   "date": "2026-12-30",
+   "slope": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "hidden_tokens": null,
+   "family": null,
+   "confidence": 0,
+   "guess_verdict": "UNKNOWN-INVALID-SLOPE",
+   "free_reason": "hau to free trong id",
+   "catalog_count": 240
+  },
+  {
+   "provider": "uno",
+   "model": "gpt-5.4-mini:free",
+   "date": "2026-12-30",
+   "slope": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "hidden_tokens": null,
+   "family": null,
+   "confidence": 0,
+   "guess_verdict": "UNKNOWN-INVALID-SLOPE",
+   "free_reason": "hau to free trong id",
+   "catalog_count": 240
+  },
+  {
+   "provider": "uno",
+   "model": "gpt-6-luna:free",
+   "date": "2026-12-30",
+   "slope": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "hidden_tokens": null,
+   "family": null,
+   "confidence": 0,
+   "guess_verdict": "UNKNOWN-INVALID-SLOPE",
+   "free_reason": "hau to free trong id",
+   "catalog_count": 240
+  },
+  {
+   "provider": "uno",
+   "model": "gpt-6:free",
+   "date": "2026-12-30",
+   "slope": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "hidden_tokens": null,
+   "family": null,
+   "confidence": 0,
+   "guess_verdict": "UNKNOWN-INVALID-SLOPE",
+   "free_reason": "hau to free trong id",
+   "catalog_count": 240
+  },
+  {
+   "provider": "unoclaude",
+   "model": "claude-opus-5.6",
+   "date": "2026-12-30",
+   "slope": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "slope_extended": null,
+   "slope_camo": null,
+   "camo_flag": null,
+   "hidden_tokens": null,
+   "route_flag": null,
+   "capability": null,
+   "capability_by_category": null,
+   "family": null,
+   "confidence": 0,
+   "guess_verdict": "UNKNOWN-INVALID-SLOPE",
+   "composite_verdict": "UNKNOWN",
+   "composite_score": null,
+   "catalog_count": 232
+  },
+  {
+   "provider": "vaaya",
+   "model": "deepseek/deepseek-v4.1-flash:free",
+   "date": "2026-12-30",
+   "slope": [
+    1.0,
+    5.0,
+    5.0,
+    4.0,
+    9.0
+   ],
+   "hidden_tokens": 2,
+   "family": "deepseek",
+   "confidence": 97,
+   "guess_verdict": "REAL-CONSISTENT",
+   "free_reason": "hau to free trong id",
+   "catalog_count": 345
+  },
+  {
+   "provider": "vaaya",
+   "model": "google/gemma-4-26b-a4b-it:free",
+   "date": "2026-12-30",
+   "slope": [
+    1.025,
+    4.025,
+    3.025,
+    10.025,
+    10.025
+   ],
+   "hidden_tokens": 10,
+   "family": "gemini_gemma",
+   "confidence": 40,
+   "guess_verdict": "FAKE-OR-UNKNOWN",
+   "free_reason": "hau to free trong id",
+   "catalog_count": 345
+  },
+  {
+   "provider": "vaaya",
+   "model": "openai/gpt-oss-120b:free",
+   "date": "2026-12-30",
+   "slope": [
+    1.0,
+    4.0,
+    4.0,
+    4.0,
+    9.0
+   ],
+   "hidden_tokens": 52,
+   "family": "gpt_o200k",
+   "confidence": 97,
+   "guess_verdict": "WRAPPER",
+   "free_reason": "hau to free trong id",
+   "catalog_count": 345
+  },
+  {
+   "provider": "vaaya",
+   "model": "openai/gpt-oss-20b:free",
+   "date": "2026-12-30",
+   "slope": [
+    1.0,
+    4.0,
+    4.0,
+    4.0,
+    9.0
+   ],
+   "hidden_tokens": 52,
+   "family": "gpt_o200k",
+   "confidence": 97,
+   "guess_verdict": "WRAPPER",
+   "free_reason": "hau to free trong id",
+   "catalog_count": 345
+  },
+  {
+   "provider": "vaaya",
+   "model": "openrouter/free",
+   "date": "2026-12-30",
+   "slope": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "hidden_tokens": null,
+   "family": null,
+   "confidence": 0,
+   "guess_verdict": "UNKNOWN-INVALID-SLOPE",
+   "free_reason": "hau to free trong id",
+   "catalog_count": 345
+  },
+  {
+   "provider": "vaaya",
+   "model": "vaaya/free",
+   "date": "2026-12-30",
+   "slope": [
+    1.0,
+    5.0,
+    5.0,
+    4.0,
+    9.0
+   ],
+   "hidden_tokens": 2,
+   "family": "deepseek",
+   "confidence": 97,
+   "guess_verdict": "FAMILY-IDENTIFIED",
+   "free_reason": "model mac dinh da biet free trong reference_db",
+   "catalog_count": 345
+  },
+  {
+   "provider": "videotron",
+   "model": "deepseek-v4.1-flash",
+   "date": "2026-12-30",
+   "slope": [
+    -139.8,
+    17.8,
+    -71.8,
+    -140.0,
+    -131.8
+   ],
+   "hidden_tokens": 5871,
+   "family": "word_count",
+   "confidence": 40,
+   "guess_verdict": "FAKE-OR-UNKNOWN",
+   "catalog_count": 42,
+   "result_file": "results/mfcheck-videotron-1798628790.json",
+   "note": "Videotron tang 1 do, xem quang cao 0,25 do, gia 100 do/1M cho nhom re, do 30/12/2026 ngan sach nho; DeepSeek so lieu nhay loan am, lop an khoang 5871-6390, doi nguon ngam, khong dung lam moc"
+  },
+  {
+   "provider": "videotron",
+   "model": "mimo-v2.6-flash",
+   "date": "2026-12-30",
+   "slope": [
+    1.0,
+    5.0,
+    4.0,
+    10.0,
+    9.0
+   ],
+   "hidden_tokens": 58,
+   "family": "gemini_gemma",
+   "confidence": 40,
+   "guess_verdict": "UNKNOWN-NO-REFERENCE",
+   "catalog_count": 42,
+   "result_file": "results/mfcheck-videotron-1798628700.json",
+   "note": "Videotron tang 1 do, xem quang cao 0,25 do, gia 100 do/1M cho nhom re, do 30/12/2026 ngan sach nho; MiMo khop tuyet doi mau Asterport/AetherNodes 1,5,4,10,9"
+  },
+  {
+   "provider": "videotron",
+   "model": "videotron-carbon",
+   "date": "2026-12-30",
+   "slope": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "hidden_tokens": null,
+   "family": null,
+   "confidence": 0,
+   "guess_verdict": "UNKNOWN-INVALID-SLOPE",
+   "catalog_count": 42,
+   "result_file": "results/mfcheck-videotron-1798628605.json",
+   "note": "Videotron tang 1 do, xem quang cao 0,25 do, gia 100 do/1M cho nhom re, do 30/12/2026 ngan sach nho; Carbon bi khoa goi cao cap, ping 403"
+  },
+  {
+   "provider": "videotron",
+   "model": "videotron-gemini-4-neon",
+   "date": "2026-12-30",
+   "slope": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "hidden_tokens": null,
+   "family": null,
+   "confidence": 0,
+   "guess_verdict": "UNKNOWN-INVALID-SLOPE",
+   "catalog_count": 42,
+   "result_file": "results/mfcheck-videotron-1798628555.json",
+   "note": "Videotron tang 1 do, xem quang cao 0,25 do, gia 100 do/1M cho nhom re, do 30/12/2026 ngan sach nho; Gemini 4 Neon bi khoa, can 5 nguoi moi va 10 quang cao, hien 0/5 va 1/10"
+  },
+  {
+   "provider": "vyce",
+   "model": "deepseek-v4.1-flash-1214",
+   "date": "2026-12-30",
+   "slope": [
+    1.0,
+    5.0,
+    5.0,
+    4.0,
+    9.0
+   ],
+   "slope_extended": {
+    "zh": 2.0,
+    "ja": 6.0,
+    "ar": 2.0,
+    "space": 0.1,
+    "base64": 12.0,
+    "hex": 5.0,
+    "code2": 10.0
+   },
+   "slope_camo": {
+    "strawberry": 1.0,
+    "viet": 5.0,
+    "digits": 4.0
+   },
+   "camo_flag": "CONSISTENT",
+   "hidden_tokens": 28,
+   "route_flag": "STABLE",
+   "capability": "1/1",
+   "capability_by_category": {
+    "math": {
+     "passed": 1,
+     "total": 1
+    }
+   },
+   "family": "deepseek",
+   "confidence": 97,
+   "guess_verdict": "REAL-CONSISTENT",
+   "composite_verdict": "REAL-CONSISTENT",
+   "composite_score": 98.9,
+   "catalog_count": 2
+  },
+  {
+   "provider": "vyce",
+   "model": "gpt-6-luna",
+   "date": "2026-12-30",
+   "slope": [
+    1.0,
+    4.0,
+    4.0,
+    4.0,
+    9.0
+   ],
+   "slope_extended": {
+    "zh": 3.0,
+    "ja": 2.0,
+    "ar": 2.0,
+    "space": 1.933,
+    "base64": 11.0,
+    "hex": 5.0,
+    "code2": 10.0
+   },
+   "slope_camo": {
+    "strawberry": 1.025,
+    "viet": 4.0,
+    "digits": 4.025
+   },
+   "camo_flag": "CONSISTENT",
+   "hidden_tokens": 4,
+   "route_flag": "STABLE",
+   "capability": "8/8",
+   "capability_by_category": {
+    "math": {
+     "passed": 1,
+     "total": 1
+    },
+    "logic": {
+     "passed": 1,
+     "total": 1
+    },
+    "counting": {
+     "passed": 1,
+     "total": 1
+    },
+    "code": {
+     "passed": 1,
+     "total": 1
+    },
+    "json": {
+     "passed": 1,
+     "total": 1
+    },
+    "instruction": {
+     "passed": 1,
+     "total": 1
+    },
+    "tool": {
+     "passed": 1,
+     "total": 1
+    },
+    "context": {
+     "passed": 1,
+     "total": 1
+    }
+   },
+   "family": "gpt_o200k",
+   "confidence": 97,
+   "guess_verdict": "REAL-CONSISTENT",
+   "composite_verdict": "REAL-CONSISTENT",
+   "composite_score": 98.9,
+   "catalog_count": 2
+  },
+  {
+   "provider": "xkiro",
+   "model": "openai/gpt-5.6-luna:free",
+   "date": "2026-12-30",
+   "slope": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "hidden_tokens": null,
+   "family": null,
+   "confidence": 0,
+   "guess_verdict": "UNKNOWN-INVALID-SLOPE",
+   "free_reason": "hau to free trong id",
+   "catalog_count": 148
+  },
+  {
+   "provider": "xkiro",
+   "model": "openai/gpt-5.6-terra:free",
+   "date": "2026-12-30",
+   "slope": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "hidden_tokens": null,
+   "family": null,
+   "confidence": 0,
+   "guess_verdict": "UNKNOWN-INVALID-SLOPE",
+   "free_reason": "hau to free trong id",
+   "catalog_count": 148
+  },
+  {
+   "provider": "xkiro",
+   "model": "openai/gpt-6-luna:free",
+   "date": "2026-12-30",
+   "slope": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "hidden_tokens": null,
+   "family": null,
+   "confidence": 0,
+   "guess_verdict": "UNKNOWN-INVALID-SLOPE",
+   "free_reason": "hau to free trong id",
+   "catalog_count": 148
+  },
+  {
+   "provider": "xkiro",
+   "model": "openai/gpt-6.1-terra:free",
+   "date": "2026-12-30",
+   "slope": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "hidden_tokens": null,
+   "family": null,
+   "confidence": 0,
+   "guess_verdict": "UNKNOWN-INVALID-SLOPE",
+   "free_reason": "hau to free trong id",
+   "catalog_count": 148
+  },
+  {
+   "provider": "xkiro",
+   "model": "qwen/qwen-plus-2025-07-28:free",
+   "date": "2026-12-30",
+   "slope": [
+    1.025,
+    2.025,
+    6.025,
+    10.025,
+    9.025
+   ],
+   "hidden_tokens": 565,
+   "family": "qwen",
+   "confidence": 40,
+   "guess_verdict": "FAKE-OR-UNKNOWN",
+   "free_reason": "hau to free trong id",
+   "catalog_count": 148
+  },
+  {
+   "provider": "xkiro",
+   "model": "qwen/qwen3-coder-plus:free",
+   "date": "2026-12-30",
+   "slope": [
+    1.025,
+    2.025,
+    3.5,
+    10.025,
+    9.025
+   ],
+   "hidden_tokens": 559,
+   "family": "gemini_gemma",
+   "confidence": 40,
+   "guess_verdict": "FAKE-OR-UNKNOWN",
+   "free_reason": "hau to free trong id",
+   "catalog_count": 148
+  },
+  {
+   "provider": "xkiro",
+   "model": "qwen/qwen3-max:free",
+   "date": "2026-12-30",
+   "slope": [
+    1.5,
+    2.5,
+    6.5,
+    10.5,
+    9.5
+   ],
+   "hidden_tokens": 534,
+   "family": "qwen",
+   "confidence": 40,
+   "guess_verdict": "FAKE-OR-UNKNOWN",
+   "free_reason": "hau to free trong id",
+   "catalog_count": 148
+  },
+  {
+   "provider": "xkiro",
+   "model": "qwen/qwen3-omni-flash:free",
+   "date": "2026-12-30",
+   "slope": [
+    1.025,
+    2.025,
+    6.025,
+    10.025,
+    9.025
+   ],
+   "hidden_tokens": 548,
+   "family": "qwen",
+   "confidence": 40,
+   "guess_verdict": "FAKE-OR-UNKNOWN",
+   "free_reason": "hau to free trong id",
+   "catalog_count": 148
+  },
+  {
+   "provider": "xkiro",
+   "model": "qwen/qwen3-vl-plus:free",
+   "date": "2026-12-30",
+   "slope": [
+    1.025,
+    2.025,
+    6.025,
+    3.825,
+    9.025
+   ],
+   "hidden_tokens": 556,
+   "family": "gpt_o200k",
+   "confidence": 40,
+   "guess_verdict": "FAKE-OR-UNKNOWN",
+   "free_reason": "hau to free trong id",
+   "catalog_count": 148
+  },
+  {
+   "provider": "xkiro",
+   "model": "qwen/qwen3.5-397b-a17b:free",
+   "date": "2026-12-30",
+   "slope": [
+    1.025,
+    5.3,
+    6.025,
+    10.025,
+    9.025
+   ],
+   "hidden_tokens": 583,
+   "family": "nemotron",
+   "confidence": 40,
+   "guess_verdict": "FAKE-OR-UNKNOWN",
+   "free_reason": "hau to free trong id",
+   "catalog_count": 148
+  },
+  {
+   "provider": "xkiro",
+   "model": "qwen/qwen3.5-flash:free",
+   "date": "2026-12-30",
+   "slope": [
+    1.025,
+    5.5,
+    1.0,
+    3.525,
+    9.025
+   ],
+   "hidden_tokens": 559,
+   "family": "gpt_o200k",
+   "confidence": 40,
+   "guess_verdict": "FAKE-OR-UNKNOWN",
+   "free_reason": "hau to free trong id",
+   "catalog_count": 148
+  },
+  {
+   "provider": "xkiro",
+   "model": "qwen/qwen3.5-omni-flash:free",
+   "date": "2026-12-30",
+   "slope": [
+    1.025,
+    2.025,
+    6.025,
+    10.025,
+    9.025
+   ],
+   "hidden_tokens": 554,
+   "family": "qwen",
+   "confidence": 40,
+   "guess_verdict": "FAKE-OR-UNKNOWN",
+   "free_reason": "hau to free trong id",
+   "catalog_count": 148
+  },
+  {
+   "provider": "xkiro",
+   "model": "sensenova/sensenova-6.8-flash-lite",
+   "date": "2026-12-30",
+   "slope": [
+    1.0,
+    5.0,
+    5.0,
+    4.0,
+    9.0
+   ],
+   "hidden_tokens": 125,
+   "family": "deepseek",
+   "confidence": 97,
+   "guess_verdict": "FAMILY-IDENTIFIED",
+   "free_reason": "access_tier=free billing=free pricing=0 available=True",
+   "catalog_count": 148
+  },
+  {
+   "provider": "yuian",
+   "model": "qwen/qwen3.8-27b",
+   "date": "2026-12-30",
+   "slope": [
+    1.025,
+    2.025,
+    6.025,
+    10.025,
+    9.025
+   ],
+   "hidden_tokens": 49,
+   "family": "qwen",
+   "confidence": 40,
+   "guess_verdict": "FAKE-OR-UNKNOWN",
+   "free_reason": "env sweep 2026-12-30",
+   "catalog_count": 6
+  },
+  {
+   "provider": "zro",
+   "model": "deepseek-v4.1-flash",
+   "date": "2026-12-30",
+   "slope": [
+    1.0,
+    5.0,
+    5.0,
+    4.0,
+    9.0
+   ],
+   "hidden_tokens": 28,
+   "family": "deepseek",
+   "confidence": 97,
+   "guess_verdict": "REAL-CONSISTENT",
+   "free_reason": "env sweep 2026-12-30",
+   "catalog_count": 6
+  }
+ ],
+ "minimax_watch": {
+  "date": "2026-12-30",
+  "note": "MiniMax do duoc 4 hang: Sybil, AnyModel, Aethernodes, Lotus (Lotus so lieu loan). Nhom giong nhau 3 hang Sybil/AnyModel/Aethernodes-M3 dau van tay 1,6,4,4,9. Chua du 5 hang vi Turbo/Uno het tien, Vaaya/xKiro doi nap tien that, SwiftRelay khong co kenh, Outport 403.",
+  "providers": {
+   "anymodel": {
+    "catalog_status": 200,
+    "models": [
+     {
+      "model": "am/minimax-m3",
+      "kind": "mat_tien",
+      "reason": "catalog ghi gia/he so tinh tien lon hon 0"
+     },
+     {
+      "model": "am/minimax-m4",
+      "kind": "mat_tien",
+      "reason": "catalog ghi gia/he so tinh tien lon hon 0"
+     },
+     {
+      "model": "aws/minimax-m2.5",
+      "kind": "mat_tien",
+      "reason": "catalog ghi gia/he so tinh tien lon hon 0"
+     },
+     {
+      "model": "aws/minimax-m2.1",
+      "kind": "mat_tien",
+      "reason": "catalog ghi gia/he so tinh tien lon hon 0"
+     }
+    ]
+   },
+   "asterport": {
+    "catalog_status": 503,
+    "models": []
+   },
+   "chatflowsai": {
+    "catalog_status": 401,
+    "models": []
+   },
+   "lotus": {
+    "catalog_status": 200,
+    "models": [
+     {
+      "model": "minimax-m4",
+      "kind": "chua_ro",
+      "reason": "catalog khong ghi gia, chua duoc thu goi"
+     }
+    ]
+   },
+   "outport": {
+    "catalog_status": 403,
+    "models": [
+     {
+      "model": "uuke/minimax-m4-free",
+      "kind": "mien_phi_trong_danh_sach_cu_nhung_hien_khong_vao_duoc",
+      "reason": "danh sach 29/12 co ten free, hom nay catalog 403"
+     }
+    ]
+   },
+   "swiftrelay": {
+    "catalog_status": 200,
+    "models": [
+     {
+      "model": "minimax-m3.1-flash",
+      "kind": "chua_ro",
+      "reason": "catalog khong ghi gia, chua duoc thu goi"
+     }
+    ]
+   },
+   "sybil": {
+    "catalog_status": 200,
+    "models": [
+     {
+      "model": "MiniMaxAI/MiniMax-M3.1-Flash",
+      "kind": "mien_phi_chac_chan",
+      "reason": "unbilled=true trong catalog"
+     }
+    ]
+   },
+   "turborouter": {
+    "catalog_status": 200,
+    "models": [
+     {
+      "model": "MiniMax-M2.7-highspeed",
+      "kind": "chua_ro",
+      "reason": "catalog khong ghi gia, chua duoc thu goi"
+     },
+     {
+      "model": "minimax-m2.5",
+      "kind": "chua_ro",
+      "reason": "catalog khong ghi gia, chua duoc thu goi"
+     }
+    ]
+   },
+   "uno": {
+    "catalog_status": 200,
+    "models": [
+     {
+      "model": "minimax-m3",
+      "kind": "chua_ro",
+      "reason": "catalog khong ghi gia, chua duoc thu goi"
+     },
+     {
+      "model": "minimax-m3.1-flash",
+      "kind": "chua_ro",
+      "reason": "catalog khong ghi gia, chua duoc thu goi"
+     },
+     {
+      "model": "minimax-m4",
+      "kind": "chua_ro",
+      "reason": "catalog khong ghi gia, chua duoc thu goi"
+     },
+     {
+      "model": "minimax-m2:free",
+      "kind": "da_bien_mat_khoi_danh_sach",
+      "reason": "danh sach cu co, danh sach hom nay khong con"
+     }
+    ]
+   },
+   "vaaya": {
+    "catalog_status": 200,
+    "models": [
+     {
+      "model": "minimax/minimax-m4",
+      "kind": "mat_tien",
+      "reason": "catalog ghi gia/he so tinh tien lon hon 0"
+     },
+     {
+      "model": "minimax/minimax-m3.1-flash",
+      "kind": "mat_tien",
+      "reason": "catalog ghi gia/he so tinh tien lon hon 0"
+     },
+     {
+      "model": "minimax/minimax-m3",
+      "kind": "mat_tien",
+      "reason": "catalog ghi gia/he so tinh tien lon hon 0"
+     },
+     {
+      "model": "minimax/minimax-m2.7",
+      "kind": "mat_tien",
+      "reason": "catalog ghi gia/he so tinh tien lon hon 0"
+     },
+     {
+      "model": "minimax/minimax-m2.5",
+      "kind": "mat_tien",
+      "reason": "catalog ghi gia/he so tinh tien lon hon 0"
+     }
+    ]
+   },
+   "xingchi": {
+    "catalog_status": 401,
+    "models": []
+   },
+   "xkiro": {
+    "catalog_status": 200,
+    "models": [
+     {
+      "model": "minimax/minimax-m4",
+      "kind": "mat_tien",
+      "reason": "catalog ghi gia/he so tinh tien lon hon 0"
+     },
+     {
+      "model": "minimax/minimax-m3.1-flash",
+      "kind": "mat_tien",
+      "reason": "catalog ghi gia/he so tinh tien lon hon 0"
+     },
+     {
+      "model": "minimax/minimax-m3",
+      "kind": "mat_tien",
+      "reason": "catalog ghi gia/he so tinh tien lon hon 0"
+     },
+     {
+      "model": "minimax/minimax-m2.7",
+      "kind": "mat_tien",
+      "reason": "catalog ghi gia/he so tinh tien lon hon 0"
+     },
+     {
+      "model": "minimax/minimax-m2.7-highspeed",
+      "kind": "mat_tien",
+      "reason": "catalog ghi gia/he so tinh tien lon hon 0"
+     },
+     {
+      "model": "minimax/minimax-m2.5",
+      "kind": "mat_tien",
+      "reason": "catalog ghi gia/he so tinh tien lon hon 0"
+     },
+     {
+      "model": "minimax/minimax-m2.5-highspeed",
+      "kind": "mat_tien",
+      "reason": "catalog ghi gia/he so tinh tien lon hon 0"
+     },
+     {
+      "model": "minimax/minimax-m2.1",
+      "kind": "mat_tien",
+      "reason": "catalog ghi gia/he so tinh tien lon hon 0"
+     },
+     {
+      "model": "minimax/minimax-m2.1-highspeed",
+      "kind": "mat_tien",
+      "reason": "catalog ghi gia/he so tinh tien lon hon 0"
+     },
+     {
+      "model": "minimax/minimax-m2",
+      "kind": "mat_tien",
+      "reason": "catalog ghi gia/he so tinh tien lon hon 0"
+     }
+    ]
+   }
+  },
+  "measured": [
+   {
+    "provider": "sybil",
+    "model": "MiniMaxAI/MiniMax-M3.1-Flash",
+    "kind": "mien_phi_chac_chan",
+    "dau_van_tay": [
+     1.0,
+     6.0,
+     4.0,
+     4.0,
+     9.0
+    ],
+    "dau_van_tay_mo_rong": {
+     "zh": 3.0,
+     "ja": 2.0,
+     "ar": 3.0,
+     "space": 0.1,
+     "base64": 10.0,
+     "hex": 5.0,
+     "code2": 10.0
+    },
+    "nguy_trang": {
+     "units_compared": 3,
+     "diffs": {
+      "strawberry": 0.025,
+      "viet": 0.0,
+      "digits": 0.025
+     },
+     "max_diff": 0.025,
+     "mean_diff": 0.017,
+     "flag": "CONSISTENT"
+    },
+    "doi_model_ngam": {
+     "n": 4,
+     "resp_models": [
+      "MiniMaxAI/MiniMax-M3.1-Flash"
+     ],
+     "ptok_spread": 0,
+     "dt_cv": 0.858,
+     "distinct_answers": 3,
+     "flags": [],
+     "score": 1.0,
+     "flag": "STABLE"
+    },
+    "bai_dung_that": {
+     "by_category": {
+      "math": {
+       "passed": 1,
+       "total": 1
+      },
+      "logic": {
+       "passed": 1,
+       "total": 1
+      },
+      "counting": {
+       "passed": 1,
+       "total": 1
+      },
+      "code": {
+       "passed": 1,
+       "total": 1
+      },
+      "json": {
+       "passed": 1,
+       "total": 1
+      },
+      "instruction": {
+       "passed": 1,
+       "total": 1
+      },
+      "tool": {
+       "passed": 1,
+       "total": 1
+      },
+      "context": {
+       "passed": 1,
+       "total": 1
+      }
+     },
+     "passed": 8,
+     "total": 8,
+     "ratio": 1.0
+    },
+    "hidden_tokens": 189,
+    "ket_luan": "chua chot duoc that gia vi moi mot hang mien phi do duoc, can them hang cung ten de gom nhom da so",
+    "file": "results/mfcheck-sybil-1798601189.json"
+   }
+  ],
+  "updated": "2026-12-30",
+  "attempts_2026_12_30": [
+   {
+    "provider": "lotus",
+    "model": "minimax-m4",
+    "result": "do duoc 4/5 dau van tay nhung so lieu nhay loan 11.725,7.6,6.95,16.725, an ~5679, gioi han 20 giay mot luot"
+   },
+   {
+    "provider": "swiftrelay",
+    "model": "minimax-m3.1-flash",
+    "result": "loi 503, bao khong co kenh cho minimax m2.7 du xin m3.1-flash"
+   },
+   {
+    "provider": "turborouter",
+    "model": "MiniMax-M2.7-highspeed/minimax-m2.5",
+    "result": "loi 403 het tien trong tai khoan"
+   },
+   {
+    "provider": "uno",
+    "model": "minimax-m3/minimax-m3.1-flash/minimax-m4",
+    "result": "loi 403 tai khoan trong, model mat tien khong chay"
+   },
+   {
+    "provider": "vaaya",
+    "model": "minimax/minimax-m3.1-flash",
+    "result": "loi 402 doi nap tien truoc"
+   },
+   {
+    "provider": "xkiro",
+    "model": "minimax/minimax-m3.1-flash",
+    "result": "loi 403 doi goi mat tien hoac nap tien that"
+   },
+   {
+    "provider": "anymodel",
+    "model": "am/minimax-m4 va am/minimax-m3",
+    "result": "do duoc, dau van tay 1,6,4,4,9 giong Sybil"
+   },
+   {
+    "provider": "aethernodes",
+    "model": "minimax-m3",
+    "result": "do duoc, dau van tay 1,6,4,4,9.025 giong Sybil"
+   },
+   {
+    "provider": "aethernodes",
+    "model": "minimax-m2.7",
+    "result": "do duoc nhung lech 1,4,4,4,9, nghi gia doi ten"
+   },
+   {
+    "provider": "outport",
+    "model": "uuke/minimax-m4-free",
+    "result": "loi 403 khong vao duoc danh sach"
+   }
+  ]
+ }
+}
