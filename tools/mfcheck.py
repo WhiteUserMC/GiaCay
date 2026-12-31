@@ -623,6 +623,32 @@ def _update_db(key, value):
     print(f"reference_db updated [{key}], backup {os.path.basename(bak)}")
 
 
+
+def cmd_dubias(a):
+    """Score collected numprint samples against the Dubias reference bank (MIT)."""
+    try:
+        import lmfpd
+    except ImportError:
+        sys.exit("missing lmfpd: pip install lmfpd")
+    bank = a.bank or next((d for d in (os.path.join(HERE, "dubias"),
+        os.path.join(HERE, "..", "data", "dubias")) if os.path.isdir(d)), None)
+    if not bank:
+        sys.exit("no Dubias bank: run tools/fetch_dubias.py first")
+    det = lmfpd.load(source=bank + os.sep)
+    for path in a.files:
+        d = json.load(open(path))
+        outs = [lmfpd.Output(text=smp.get("text") or "", expected_count=300)
+                for smp in d.get("samples", []) if smp.get("text")][:3]
+        if not outs:
+            print(path, "no sample text"); continue
+        r = det.analyze(outs)
+        top = r["results"][:5]
+        prob = (top[0]["probability"] or 0) if top else 0
+        verdict = r["prediction"] if prob >= 0.75 else "UNKNOWN"
+        print(f"{d.get('provider')}/{d.get('model')} -> {verdict} "
+              f"({prob:.1%}) top: " + ", ".join(
+              f"{x['model']} {(x['probability'] or 0):.1%}" for x in top))
+
 def cmd_numprint_analyze(a):
     files = a.files or sorted(glob.glob(os.path.join(HERE, "results", "numprint-*.json")))
     if not files:
@@ -1217,6 +1243,8 @@ def main():
     q.add_argument("--json", action="store_true")
     q.add_argument("--update-db", action="store_true")
     q.set_defaults(fn=cmd_numprint_analyze)
+    p = sub.add_parser("dubias"); p.add_argument("files", nargs="+")
+    p.add_argument("--bank"); p.set_defaults(fn=cmd_dubias)
     p = sub.add_parser("cluster-slope")
     p.add_argument("--json", action="store_true")
     p.add_argument("--update-db", action="store_true")
